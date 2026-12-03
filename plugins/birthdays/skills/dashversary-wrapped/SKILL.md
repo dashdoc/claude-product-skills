@@ -7,9 +7,12 @@ description: Build a Spotify-Wrapped-style story site for a Dashdoc colleague's 
 
 A full-screen, story-style site (like Spotify Wrapped) that celebrates one colleague: ~25 tap-through slides of their own stats, chapter pages, team photos, messages from colleagues, a recap card and a party ending. It is hosted on Ship, so read the `create-ship-site` skill (in the dashdoc repo) for install, deploy and `ship.js` details.
 
-**Reference build:** `reference/myriam-example.html` next to this file (live at https://myriam-wrapped.ship.dashdoc.com; `ship fetch myriam-wrapped` also gets it with its photos). This was Myriam Roué's, Support N2 lead, 4 years, Dec 2026. It is a single file with every reusable piece already working; it has been through many rounds of feedback.
+**Reference builds** (next to this file; each is a single file with every reusable piece working, through many rounds of feedback):
 
-**Copy the engine, not the content.** The point of each new Wrapped is that it feels made for that person. Never ship the Myriam story with the names swapped.
+- `reference/myriam-example.html`: Myriam Roué, Support N2 lead, 4 years, Dec 2026. Spotify Wrapped metaphor. Live at https://myriam-wrapped.ship.dashdoc.com (`ship fetch myriam-wrapped` gets it with its photos).
+- `reference/thomas-example.html`: Thomas Loiret, Platform engineer, 7 years, Dec 2026. Video-game metaphor for a dev (GitHub/BigQuery stats, high scores, worlds, boss fights). Live at https://thomas-wrapped.ship.dashdoc.com (`ship fetch thomas-wrapped`). Extra pieces worth reusing: a pixel-art avatar of the person drawn as an SVG sprite (`sprite()` rows of coloured cells, with props: gun, sword, shield, hang-glider) used as a running thread on almost every slide (corner buddy with emoji bubble, `hopper()` that climbs a Top 10 / jumps across year bars with sparkles, `glide()` hang-glider from the title onto the Next button with a "Pfiou !", `slideDown()` drawn slide from Thursday to Sunday, a dasher crossing the screen on the speed slide), GitHub avatars in rankings, a radar chart for skills, an AI-companion slide (Claude Code share over time, animated Clawd), per-slide `data-dur` for shorter photo slides, portrait (`.tall`) and panoramic (`.wide`) polaroids, the ✉️ header button, and two more music genres (reggae, lo-fi).
+
+**Copy the engine, not the content.** The point of each new Wrapped is that it feels made for that person. Never ship Myriam's or Thomas's story with the names swapped.
 
 ## 1. Brief (ask once, in one AskUserQuestion)
 
