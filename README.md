@@ -1,11 +1,12 @@
 # claude-product-skills
 
-Claude Code marketplace for the Dashdoc product team. It holds two plugins:
+Claude Code marketplace for the Dashdoc product team. It holds three plugins:
 
 | Plugin | For | Folder |
 |--------|-----|--------|
 | `claude-product-skills` | Every PM and designer — shaping, releasing, roadmap, feature-review | [`plugins/product-skills`](plugins/product-skills) |
 | `community-discovery` | Whoever runs Community discovery interviews — target list to Harvestr insights | [`plugins/community-discovery`](plugins/community-discovery) |
+| `birthdays` | Anyone celebrating a colleague — Dashversary Wrapped story sites | [`plugins/birthdays`](plugins/birthdays) |
 
 ## Install
 
@@ -20,6 +21,8 @@ plugin install claude-product-skills
 
 For the Community discovery interview skills, also run `plugin install community-discovery` (see its [README](plugins/community-discovery/README.md)).
 
+For the Dashversary Wrapped skill, also run `plugin install birthdays` (see its [README](plugins/birthdays/README.md)).
+
 Then start a new session — skills load at session start.
 
 ## Update
@@ -29,6 +32,7 @@ Skills don't update automatically. When new versions are pushed to this repo, ru
 ```
 plugin update claude-product-skills
 plugin update community-discovery
+plugin update birthdays
 ```
 
 Then start a new session to load the updated skills.
@@ -56,6 +60,12 @@ Then start a new session to load the updated skills.
 | `/release-translations` | Generate translated release notes |
 | `/changelog-digest` | Weekly product digest from the 🛎️ Changelog DB, posted to `#changelog` |
 | `/changelog-digest-monthly` | Monthly product digest, posted to `#team-product` for review before `#general` |
+
+### Birthdays (`birthdays` plugin)
+
+| Skill | Trigger |
+|-------|---------|
+| `/dashversary-wrapped` | Spotify-Wrapped-style story site for a colleague's Dashversary, on Ship |
 
 ### Other
 
