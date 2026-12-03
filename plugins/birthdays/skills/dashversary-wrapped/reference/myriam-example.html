@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Myriam's Dashdoc Wrapped · 4 years</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 51'%3E%3Cpath fill='%233B64F4' d='M42.16.19H7.6C5 .19 3.74 3.38 5.65 5.15l20.89 19.39a3.4 3.4 0 0 1 .77 3.98L18.6 47.12a2.53 2.53 0 0 0 3.52 3.15l29.12-17.78A20.44 20.44 0 0 0 42.16.19Z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --blue:#3B64F4; --navy:#0C2141; --ink:#06122a;
+  --lime:#C6F432; --pink:#FF4FA3; --orange:#FF8A3D; --cyan:#33E1FF; --yellow:#FFD23F; --violet:#8B5CF6;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#020713;color:#fff;font-family:var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{display:grid;place-items:center}
+
+/* ---------- stage ---------- */
+#stage{position:relative;width:min(100vw, calc(100vh * 9 / 16 + 40px));height:100vh;max-width:520px;overflow:hidden;border-radius:0;isolation:isolate;user-select:none}
+@media (min-width:600px){#stage{height:min(94vh,920px);border-radius:28px;box-shadow:0 40px 120px -20px rgba(59,100,244,.55),0 0 0 1px rgba(255,255,255,.06)}}
+.backdrop{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 20% 10%,rgba(59,100,244,.35),transparent 70%),radial-gradient(50% 40% at 85% 90%,rgba(255,79,163,.25),transparent 70%),#020713}
+
+.slide{position:absolute;inset:0;padding:96px 28px 72px;display:flex;flex-direction:column;justify-content:safe center;gap:18px;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden}
+.slide.active{opacity:1;pointer-events:auto}
+.slide > *{position:relative;z-index:2}
+
+/* progress */
+#bars{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px;z-index:20}
+#bars span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+#bars span i{display:block;height:100%;width:0;background:#fff}
+.chap-emoji{font-size:88px;line-height:1;animation:chapBounce 1.1s cubic-bezier(.3,1.6,.5,1) both,chapFloat 3s 1.1s ease-in-out infinite}@keyframes chapBounce{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}@keyframes chapFloat{50%{transform:translateY(-10px) rotate(6deg)}}
+#wrap-end::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(120deg,#ff3b3b,#FFD23F,#C6F432,#36d1ff,#8B5CF6,#FF4FA3,#ff3b3b);background-size:300% 300%;opacity:.28;mix-blend-mode:screen;animation:rbFlow 2.5s linear infinite,rbFlash .5s steps(2) infinite}
+@keyframes rbFlow{to{background-position:300% 0}}@keyframes rbFlash{50%{opacity:.12}}
+.mlg{position:relative;width:210px;height:210px;align-self:center;flex-shrink:0}
+.mlg-rainbow{position:absolute;inset:-90px;border-radius:50%;background:repeating-conic-gradient(#ff3b3b 0 15deg,#FF8A3D 0 30deg,#FFD23F 0 45deg,#C6F432 0 60deg,#36d1ff 0 75deg,#8B5CF6 0 90deg,#FF4FA3 0 105deg);animation:mlgSpin 3s linear infinite;-webkit-mask:radial-gradient(circle,#000 45%,transparent 71%);mask:radial-gradient(circle,#000 45%,transparent 71%);animation:mlgSpin 1.6s linear infinite}
+.mlg-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;border:5px solid #fff;box-shadow:0 0 0 5px var(--pink),0 0 40px #fff;animation:mlgShake .25s 1.6s infinite}
+.mlg-face img{width:100%;height:100%;object-fit:cover;transform:scale(1.35) translateY(6%)}
+.dwi{position:absolute;left:32%;width:33%;top:-30%;animation:dwiDrop 1.4s .3s cubic-bezier(.5,0,.5,1) forwards;image-rendering:pixelated}
+.boom{position:absolute;left:var(--x);top:var(--y);font-size:64px;z-index:3;animation:boom 1.1s var(--t) ease-out infinite}
+.mlg-txt{position:absolute;right:-18px;bottom:-6px;font:900 34px/1 "Unbounded",system-ui;color:#FFD23F;-webkit-text-stroke:2px #000;transform:rotate(-14deg);animation:mlgTxt .6s steps(2) infinite}
+@keyframes mlgSpin{to{transform:rotate(360deg)}}
+@keyframes dwiDrop{to{top:47.5%}}
+@keyframes mlgShake{25%{transform:translate(2px,-2px) rotate(1deg)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px) rotate(-1deg)}}
+@keyframes boom{0%{transform:scale(.2) rotate(0);opacity:0}30%{transform:scale(1.25) rotate(15deg);opacity:1}100%{transform:scale(.9) rotate(-10deg);opacity:0}}
+@keyframes mlgTxt{50%{color:#FF4FA3;transform:rotate(-8deg) scale(1.1)}}
+#stage.quake{animation:quake .18s linear infinite}
+#stage.quake #wrap-end .h1{animation:quakeTxt .12s linear infinite}
+@keyframes quake{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-4px,3px) rotate(-.6deg)}40%{transform:translate(4px,-2px) rotate(.5deg)}60%{transform:translate(-3px,-3px) rotate(.3deg)}80%{transform:translate(3px,2px) rotate(-.4deg)}100%{transform:translate(0,0)}}
+@keyframes quakeTxt{50%{transform:translate(2px,-2px) skewX(-3deg)}}
+@media (prefers-reduced-motion:reduce){#stage.quake{animation:none}}
+#music{border:0;background:rgba(255,255,255,.18);color:#fff;height:30px;padding:0 12px;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;line-height:1;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}#music:focus{outline:none}#music:focus-visible{outline:2px solid #fff;outline-offset:2px}#music.on{background:var(--ink);color:var(--lime)}@keyframes beat{to{transform:scale(1.12)}}
+#lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}#lang button{border:0;background:none;color:#fff;font:800 11px var(--body);padding:5px 9px;border-radius:999px;cursor:pointer;opacity:.7}#lang button.on{background:#fff;color:var(--ink);opacity:1}
+#topline{position:absolute;top:26px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;z-index:20;font-size:12px;font-weight:600;letter-spacing:.02em}
+#topline .brand{display:flex;align-items:center;gap:8px}
+#topline svg{width:22px;height:19px}
+#topline button{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.35);color:#fff;height:34px;padding:0 14px;border-radius:999px;font:700 13px var(--body);cursor:pointer;backdrop-filter:blur(6px);display:flex;align-items:center;gap:6px}
+#topline button.on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+#paused{position:absolute;left:50%;bottom:44px;white-space:nowrap;transform:translate(-50%,0) scale(.8);z-index:18;pointer-events:none;opacity:0;transition:.25s;background:rgba(6,18,42,.7);backdrop-filter:blur(8px);padding:14px 22px;border-radius:999px;font:700 15px var(--display);display:flex;gap:10px;align-items:center}
+#paused.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.tapzone{position:absolute;top:60px;bottom:0;left:0;right:0;z-index:10;cursor:pointer}
+#nav{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:19;pointer-events:none}
+#nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.3);backdrop-filter:blur(6px);color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+#nav button:active{transform:scale(.92)}
+
+/* type */
+.kicker{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,10vw,52px);line-height:.98;letter-spacing:-.02em}
+.h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,7vw,34px);line-height:1.05;letter-spacing:-.01em}
+.big{font-family:var(--display);font-weight:900;font-size:clamp(76px,26vw,140px);line-height:.85;letter-spacing:-.04em}
+.p{font-size:17px;line-height:1.4;font-weight:400;opacity:.95}
+.p b{font-weight:800}
+.small{font-size:13px;opacity:.75}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.hl{white-space:nowrap;background:var(--lime);color:var(--ink);padding:0 .18em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* reveal animation */
+.r{opacity:0;transform:translateY(26px) scale(.98)}
+.slide.active .r{animation:rise .9s cubic-bezier(.2,.9,.25,1.15) forwards;animation-delay:calc(var(--d,0) * 1.1s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.slide.active .pop{animation:pop .9s cubic-bezier(.2,1.6,.3,1) forwards;animation-delay:calc(var(--d,0) * 1.1s)}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}100%{opacity:1;transform:none}}
+.slide.active .slam{animation:slam .7s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--d,0) * 1.1s)}
+@keyframes slam{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:none}}
+
+/* decor */
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:0;opacity:.9}
+.slide.active .blob{animation:float 9s ease-in-out infinite alternate}
+@keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,-40px) scale(1.15)}}
+.ring{position:absolute;border-radius:50%;border:2px solid currentColor;z-index:0;opacity:.35}
+.slide.active .spin{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stripe{position:absolute;left:-20%;right:-20%;height:70px;z-index:0;transform:rotate(-12deg)}
+.marquee{position:absolute;left:0;white-space:nowrap;font-family:var(--display);font-weight:900;font-size:64px;opacity:.12;z-index:0;letter-spacing:-.02em}
+.slide.active .marquee{animation:marq 22s linear infinite}
+.slide.active .marquee.rev{animation-direction:reverse}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.logo-bg{position:absolute;z-index:0;opacity:.18}
+
+/* bars chart */
+.chart{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:10px}
+.row .n{font-family:var(--display);font-weight:900;font-size:22px}
+.chart.compact .row .bar{height:30px}.chart.compact .row .bar span{font-size:12.5px}.chart.compact{gap:6px}.chart.compact .n{font-size:16px}
+.row .bar{position:relative;height:46px;border-radius:12px;background:rgba(255,255,255,.12);overflow:hidden}
+.row .bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:12px}
+.slide.active .row .bar i{transition:width 1.5s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--d,0) * 1.1s)}
+.row .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:800;font-size:15px}
+.row .bar span em{font-style:normal;font-family:var(--display);font-weight:700}
+
+.cols{display:flex;align-items:flex-end;gap:10px;height:260px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.col b{font-family:var(--display);font-size:18px}
+.col i{width:100%;border-radius:14px 14px 6px 6px;height:0}
+.slide.active .col i{transition:height 1.6s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--d,0) * 1.1s)}
+.col small{font-weight:800;font-size:13px;opacity:.85}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:20px;padding:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.tile .v{font-family:var(--display);font-weight:900;font-size:30px;line-height:1}
+.tile .l{font-size:13px;font-weight:600;opacity:.85;margin-top:6px}
+
+.quote{border-left:4px solid currentColor;padding:6px 0 6px 14px;font-size:16px;font-weight:600;line-height:1.35}
+.ticket{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:11px 13px;font-size:14px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.ticket code{font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:800;background:#ffe1ee;color:#c2185b;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.ticket.u code{background:#ffe3d1;color:#c2410c}
+
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid var(--lime);box-shadow:0 0 0 10px rgba(198,244,50,.18)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;background:var(--lime);color:var(--ink);font-family:var(--display);font-weight:700;font-size:16px;border:0;cursor:pointer;box-shadow:0 10px 30px -8px rgba(198,244,50,.6)}
+.cta:active{transform:scale(.97)}
+.slide.active .pulse{animation:rise .9s cubic-bezier(.2,.9,.25,1.15) forwards, pulse 1.6s ease-in-out 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(198,244,50,0)}0%,100%{box-shadow:0 0 0 0 rgba(198,244,50,.55)}}
+
+/* summary card */
+.card{border-radius:24px;padding:22px;background:linear-gradient(160deg,var(--blue),var(--navy) 75%);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.card .top{display:flex;gap:14px;align-items:center}
+.card .top img{width:62px;height:62px;border-radius:14px;object-fit:cover;border:3px solid var(--lime)}
+.card .cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.card h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px;font-family:var(--display);font-weight:700}
+.card ol{list-style:none;font-weight:700;font-size:14px;line-height:1.55}
+.card ol li span{opacity:.55;margin-right:6px}
+.card .bigline{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.card .bigline div b{display:block;font-family:var(--display);font-size:26px}
+.card .bigline div{font-size:12px;opacity:.95;font-weight:600}
+
+/* guestbook */
+#gb-form{display:flex;flex-direction:column;gap:8px}
+#gb-form textarea{width:100%;min-height:74px;border-radius:16px;border:0;padding:12px 14px;font:500 15px var(--body);resize:none;background:rgba(255,255,255,.95);color:var(--ink)}
+#gb-list{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:36vh;padding-right:4px;-webkit-overflow-scrolling:touch}
+.note{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35;animation:rise .5s ease forwards}
+.note b{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
+.note:nth-child(4n+1){border-left:4px solid var(--lime)}.note:nth-child(4n+2){border-left:4px solid var(--pink)}.note:nth-child(4n+3){border-left:4px solid var(--cyan)}.note:nth-child(4n+4){border-left:4px solid var(--orange)}
+
+.collage{position:relative;z-index:11;display:flex;flex-direction:column;margin-top:4px;padding-bottom:60px}
+.polaroid img{max-height:min(30vh,240px)}
+.slide:has(.collage){gap:12px}
+.slide:has(.collage) .h2{font-size:clamp(22px,6.4vw,30px)}
+.polaroid.portrait{width:46%}.polaroid.portrait img{aspect-ratio:3/4;object-position:center 30%}
+.polaroid{margin:0;width:80%;max-width:420px;background:#fff;padding:8px 8px 30px;border-radius:6px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);position:relative;rotate:var(--rot);transition:scale .35s cubic-bezier(.2,1.4,.3,1),rotate .35s;cursor:zoom-in;transform-origin:left top}
+.polaroid:nth-child(2){align-self:flex-end;margin-top:8px;transform-origin:right bottom}
+.polaroid:hover,.polaroid.zoom{scale:1.15;rotate:0deg;z-index:20}
+.slide.active .polaroid{animation:polaroid .8s cubic-bezier(.2,1.5,.3,1) forwards;animation-delay:calc(var(--d,0) * 1.1s);opacity:0}
+@keyframes polaroid{0%{opacity:0;transform:translateY(60px) scale(.6)}100%{opacity:1;transform:none}}
+.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:#ddd}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;color:var(--ink);font:600 15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.flames{position:absolute;left:0;right:0;bottom:-10px;display:flex;justify-content:space-around;font-size:64px;pointer-events:none}
+.flames span{animation:flicker 1.1s ease-in-out infinite alternate;transform-origin:bottom center}
+.flames span:nth-child(2n){animation-duration:.8s;font-size:84px}
+.flames span:nth-child(3n){animation-delay:.3s}
+@keyframes flicker{0%{transform:scale(1) rotate(-4deg);opacity:.85}100%{transform:scale(1.25,1.4) rotate(5deg);opacity:1}}
+.truck{font-size:90px;margin:10px 0;transform:scaleX(-1)}
+.slide.active .truck{animation:drive 1.6s cubic-bezier(.2,.9,.3,1.2) both .5s}
+@keyframes drive{0%{transform:scaleX(-1) translateX(120vw)}100%{transform:scaleX(-1) translateX(0)}}
+#confetti{position:absolute;inset:0;z-index:15;pointer-events:none}
+#hint{position:absolute;bottom:72px;left:0;right:0;text-align:center;font-size:12px;opacity:.6;z-index:20;pointer-events:none;transition:opacity .4s}
+#gb-list::-webkit-scrollbar{width:6px}#gb-list::-webkit-scrollbar-track{background:transparent}#gb-list::-webkit-scrollbar-thumb{background:linear-gradient(var(--lime),var(--pink));border-radius:999px}
+</style>
+</head>
+<body>
+<div class="backdrop"></div>
+
+<div id="stage">
+  <div id="bars"></div>
+  <div id="topline">
+    <div class="brand">
+      <svg viewBox="0 0 60 51"><defs><linearGradient id="lg" x1="48" y1="0" x2=".3" y2="51" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfd9ff"/></linearGradient></defs><path fill="url(#lg)" d="M42.1645 0.185486H7.59999C4.99697 0.185486 3.74369 3.37703 5.65116 5.14825L26.537 24.5423C27.6316 25.5587 27.9443 27.1657 27.3108 28.5184L18.6002 47.1167C18.1174 48.1476 18.4035 49.375 19.2924 50.0862C20.1021 50.7339 21.2306 50.8055 22.1156 50.2654L51.2432 32.489C56.4287 29.3243 59.592 23.6878 59.592 17.613C59.592 7.98805 51.7895 0.185486 42.1645 0.185486Z"/></svg>
+      <span>Dashdoc Wrapped</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center"><button id="music" aria-label="Music">🔇</button><div id="lang"><button data-l="fr">FR</button><button data-l="en">EN</button></div><button id="pause" aria-label="Pause">❚❚ Pause</button></div>
+  </div>
+  <canvas id="confetti"></canvas>
+
+  <!-- 0. intro -->
+  <section class="slide interactive" data-bg="linear-gradient(165deg,#3B64F4 0%,#1b3aa8 45%,#0C2141 100%)" data-confetti="1">
+    <div class="marquee" style="top:6%">WRAPPED · WRAPPED · WRAPPED · WRAPPED · WRAPPED · WRAPPED · WRAPPED · WRAPPED ·</div>
+    <div class="marquee rev" style="bottom:4%">4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS ·</div>
+    <div class="blob" style="width:260px;height:260px;background:var(--pink);right:-90px;top:12%;opacity:.55"></div>
+    <div class="blob" style="width:200px;height:200px;background:var(--lime);left:-80px;bottom:18%;opacity:.5"></div>
+    <img class="avatar pop" style="--d:.1" src="https://avatars.slack-edge.com/2024-08-14/7559009868551_10b806cdbade1dd79707_original.png" alt="" onerror="this.remove()">
+    <div class="kicker r" style="--d:.3">Happy 4th Dashversary 👑</div>
+    <div class="h1 r" style="--d:.45">Myriam's<br><span class="hl">Dashdoc</span><br>Wrapped</div>
+    <p class="p r" style="--d:.65">Dec 2022 → Dec 2026. Four years of bugs hunted, customers saved and fires put out. Let's press play.</p>
+    <p class="small r" id="greet" style="--d:.8"></p>
+    <div class="r" style="--d:.95"><button class="cta pulse" id="start">▶ Play the story</button></div>
+  </section>
+
+  <!-- 1. days -->
+  <section class="slide" data-music="techno" data-bg="linear-gradient(160deg,#FF4FA3,#8B5CF6 60%,#3B64F4)">
+    <div class="ring spin" style="width:520px;height:520px;left:-160px;top:-120px;color:#fff;border-style:dashed"></div>
+    <div class="ring spin" style="width:340px;height:340px;right:-140px;bottom:-60px;color:var(--lime);border-width:6px"></div>
+    <div class="kicker r">It all started on</div>
+    <div class="h2 r" style="--d:.2">December 2022</div>
+    <p class="p r" style="--d:.5">Since then, you've spent</p>
+    <div class="big slam" style="--d:.8"><span data-count="1461">0</span></div>
+    <div class="h2 r" style="--d:1.2">days at Dashdoc</div>
+    <p class="p r" style="--d:1.6">As <b>Support N2 lead</b>. Or, as #random calls you: <b>"Queen Mimy"</b>. You even have your own emoji. <span class="pill">:la_my:</span></p>
+  </section>
+
+  <!-- 2. tickets -->
+  <section class="slide" data-bg="radial-gradient(120% 80% at 50% 0%,#C6F432 0%,#5bd36b 35%,#0C2141 85%)" data-dark="1" data-confetti="1">
+    <div class="blob" style="width:180px;height:180px;background:#fff;right:-60px;top:8%;opacity:.25"></div>
+    <div class="kicker r" style="color:var(--ink)">This morning you asked: "How many bug tickets in 4 years? I can't imagine 😂"</div>
+    <div class="h2 r" style="--d:.4;color:var(--ink)">Well. Here it is.</div>
+    <div class="big slam" style="--d:1;color:#fff;text-shadow:0 6px 0 var(--ink)"><span data-count="1302">0</span></div>
+    <div class="h2 r" style="--d:1.5">Linear tickets created</div>
+    <div class="grid2 r" style="--d:1.9">
+      <div class="tile"><div class="v" data-count="1187">0</div><div class="l">🐛 bugs</div></div>
+      <div class="tile"><div class="v" data-count="101">0</div><div class="l">🛠 ops requests</div></div>
+      <div class="tile"><div class="v" data-count="11">0</div><div class="l">⚡️ quickwins</div></div>
+      <div class="tile"><div class="v">≈1.3</div><div class="l">tickets / working day</div></div>
+    </div>
+  </section>
+
+  <!-- 2b. as many bugs as -->
+  <section class="slide" data-bg="linear-gradient(165deg,#FFD23F,#FF8A3D 55%,#FF4FA3)" data-dark="1">
+    <div class="marquee" style="top:6%;color:var(--ink)">🐛 🐞 🐜 🪲 🐛 🐞 🐜 🪲 🐛 🐞 🐜 🪲 🐛 🐞 🐜 🪲 🐛 🐞 🐜 🪲 🐛 🐞 🐜 🪲</div>
+    <div class="kicker r" style="color:var(--ink)">Let's put it in perspective</div>
+    <div class="h1 r" style="--d:.25;color:var(--ink)">You created more bugs than there were working days.</div>
+    <div class="chart" style="color:#fff">
+      <div class="row r" style="--d:.7"><div class="n" style="color:var(--ink)">🐛</div><div class="bar" style="background:rgba(6,18,42,.15)"><i style="background:var(--ink)" data-w="100"></i><span>Bugs you filed <em>1,187</em></span></div></div>
+      <div class="row r" style="--d:.9"><div class="n" style="color:var(--ink)">📅</div><div class="bar" style="background:rgba(6,18,42,.15)"><i style="background:rgba(6,18,42,.55)" data-w="88"></i><span>Weekdays in 4 years <em>1,043</em></span></div></div>
+    </div>
+    <p class="p r" style="--d:1.3;color:var(--ink);font-weight:600">Holidays included. Weekends excluded. Bugs: never on vacation.</p>
+    <div class="h2 pop" style="--d:1.8;color:var(--ink)">That's one bug every <span class="hl" style="background:var(--ink);color:var(--lime)">1.2 days</span>, for 4 years straight.</div>
+  </section>
+
+
+  <!-- 3. one in five -->
+  <section class="slide" data-bg="linear-gradient(170deg,#0C2141,#13307a 60%,#3B64F4)">
+    <div class="marquee" style="top:12%">BUG-2250 → BUG-7999 · BUG-2250 → BUG-7999 · BUG-2250 → BUG-7999 ·</div>
+    <div class="kicker r">Bug-hunter ranking</div>
+    <div class="h2 r" style="--d:.2">Since you joined, Dashdoc filed ~5,750 bugs.</div>
+    <p class="p r" style="--d:.6">How many came from you?</p>
+    <div class="r" style="--d:.9;display:flex;gap:10px;justify-content:center;margin:10px 0">
+      <span style="font-size:56px">🐛</span><span style="font-size:56px;opacity:.25">🐛</span><span style="font-size:56px;opacity:.25">🐛</span><span style="font-size:56px;opacity:.25">🐛</span><span style="font-size:56px;opacity:.25">🐛</span>
+    </div>
+    <div class="h1 slam" style="--d:1.3;text-align:center"><span class="hl">1 in 5</span></div>
+    <p class="p r" style="--d:1.8">of all Dashdoc bugs since Dec 2022 came from you.<br>First: <b>BUG-2250</b> (Dec 2022). Latest: <b>BUG-7999</b>, yesterday. 😄</p>
+  </section>
+
+  <!-- 4. top word -->
+  <section class="slide" data-bg="linear-gradient(160deg,#FF8A3D,#FF4FA3 70%,#8B5CF6)">
+    <div class="blob" style="width:300px;height:300px;background:var(--yellow);left:-120px;top:-60px;opacity:.5"></div>
+    <div class="kicker r">Your #1 song of the last 4 years</div>
+    <div class="h1 slam" style="--d:.4;font-size:clamp(52px,17vw,92px);white-space:nowrap">"Can't"</div>
+    <p class="p r" style="--d:.9">On repeat in <b>268 ticket titles</b>. A classic. Your top 5 words:</p>
+    <div class="chart">
+      <div class="row r" style="--d:1.1"><div class="n">1</div><div class="bar"><i style="background:var(--ink)" data-w="100"></i><span>can't <em>268</em></span></div></div>
+      <div class="row r" style="--d:1.25"><div class="n">2</div><div class="bar"><i style="background:var(--ink)" data-w="72"></i><span>transport <em>194</em></span></div></div>
+      <div class="row r" style="--d:1.4"><div class="n">3</div><div class="bar"><i style="background:var(--ink)" data-w="63"></i><span>displayed <em>169</em></span></div></div>
+      <div class="row r" style="--d:1.55"><div class="n">4</div><div class="bar"><i style="background:var(--ink)" data-w="42"></i><span>invoice <em>114</em></span></div></div>
+      <div class="row r" style="--d:1.7"><div class="n">5</div><div class="bar"><i style="background:var(--ink)" data-w="29"></i><span>wrong <em>79</em></span></div></div>
+    </div>
+  </section>
+
+  <!-- 5. top genres -->
+  <section class="slide" data-bg="linear-gradient(165deg,#33E1FF,#3B64F4 55%,#0C2141)">
+    <div class="ring spin" style="width:420px;height:420px;right:-200px;top:-140px;color:#fff;border-width:30px;opacity:.12"></div>
+    <div class="kicker r">Your top genres = product areas</div>
+    <div class="h2 r" style="--d:.2">The product areas your tickets hit the most</div>
+    <div class="chart" style="margin-top:6px">
+      <div class="row r" style="--d:.5"><div class="n">1</div><div class="bar"><i style="background:var(--lime)" data-w="100"></i><span style="color:var(--ink)">Orders <em>138</em></span></div></div>
+      <div class="row r" style="--d:.65"><div class="n">2</div><div class="bar"><i style="background:var(--pink)" data-w="91"></i><span>Receivables <em>125</em></span></div></div>
+      <div class="row r" style="--d:.8"><div class="n">3</div><div class="bar"><i style="background:var(--orange)" data-w="80"></i><span>Track &amp; Trace <em>111</em></span></div></div>
+      <div class="row r" style="--d:.95"><div class="n">4</div><div class="bar"><i style="background:var(--yellow)" data-w="67"></i><span style="color:var(--ink)">Prices <em>93</em></span></div></div>
+      <div class="row r" style="--d:1.1"><div class="n">5</div><div class="bar"><i style="background:var(--violet)" data-w="60"></i><span>Scheduling <em>83</em></span></div></div>
+    </div>
+    <p class="p r" style="--d:1.5">And <b>870 tickets</b> carry the label <span class="pill">Found by customer</span>. You were the customers' voice in Linear.</p>
+  </section>
+
+  <!-- 6. year by year -->
+  <section class="slide" data-bg="linear-gradient(170deg,#8B5CF6,#3B64F4 55%,#0C2141)">
+    <div class="kicker r">Linear tickets you created, per year</div>
+    <div class="h2 r" style="--d:.2">2025 was your record year: 389 tickets 🏟</div>
+    <div class="cols r" style="--d:.4">
+      <div class="col"><b>10</b><i style="background:var(--cyan)" data-h="3"></i><small>'22</small></div>
+      <div class="col"><b>382</b><i style="background:var(--pink)" data-h="98"></i><small>'23</small></div>
+      <div class="col"><b>299</b><i style="background:var(--orange)" data-h="77"></i><small>'24</small></div>
+      <div class="col"><b>389</b><i style="background:var(--lime)" data-h="100"></i><small>'25</small></div>
+      <div class="col"><b>222</b><i style="background:var(--yellow)" data-h="57"></i><small>'26</small></div>
+    </div>
+    <p class="small r" style="--d:1.2">2022: only your first 2 weeks. 2026: up to today.</p>
+    <p class="p r" style="--d:1.4">Record day: <b>April 6, 2023</b>, with <b>9 tickets</b> in a single day. Pennylane, blank pages, empty invoices, truckers seeing invoices… a full album.</p>
+  </section>
+
+  <!-- 7. listening habits -->
+  <section class="slide" data-bg="linear-gradient(160deg,#0C2141,#06122a)">
+    <div class="blob" style="width:240px;height:240px;background:var(--blue);right:-80px;top:-40px;opacity:.6"></div>
+    <div class="blob" style="width:160px;height:160px;background:var(--pink);left:-60px;bottom:10%;opacity:.4"></div>
+    <div class="kicker r">When you create your tickets</div>
+    <div class="h2 r" style="--d:.2">Wednesdays, <span class="hl">3 pm</span>: bug time.</div>
+    <div class="grid2 r" style="--d:.5">
+      <div class="tile"><div class="v">3 pm</div><div class="l">your peak hour</div></div>
+      <div class="tile"><div class="v">Wed.</div><div class="l">your busiest day</div></div>
+      <div class="tile"><div class="v" data-count="27">0</div><div class="l">tickets after 8 pm 🌙</div></div>
+      <div class="tile"><div class="v">2</div><div class="l">tickets on a Saturday 👀</div></div>
+    </div>
+    <p class="h2 r" style="--d:1;font-size:clamp(20px,5.6vw,28px)">Latest one: <span class="hl">12:41 am</span>. Go to bed, Myriam 💤</p>
+  </section>
+
+  <!-- 8a. firefighter intro -->
+  <section class="slide" data-music="rock" data-bg="radial-gradient(120% 80% at 50% 100%,#ff3b3b 0%,#FF8A3D 35%,#0C2141 80%)">
+    <div class="flames" aria-hidden="true"><span>🔥</span><span>🔥</span><span>🔥</span><span>🔥</span><span>🔥</span><span>🔥</span></div>
+    <div class="kicker r">Track 1</div>
+    <div class="h1 slam" style="--d:.3">Myriam,<br>the firefighter</div>
+    <div class="truck" aria-hidden="true">🚒</div>
+    <p class="p r" style="--d:1.2">When Dashdoc catches fire, someone grabs the hose before the devs have opened Slack.</p>
+  </section>
+
+  <!-- 8b. biggest fires -->
+  <section class="slide" data-bg="linear-gradient(165deg,#ff3b3b,#FF8A3D 55%,#FFD23F)">
+    <div class="marquee" style="top:4%;opacity:.18">🚨 RED ALERT 🚨 RED ALERT 🚨 RED ALERT 🚨 RED ALERT 🚨 RED ALERT ·</div>
+    <div class="kicker r" style="color:var(--ink)">Your biggest fires 🧯</div>
+    <div class="h2 r" style="--d:.2;color:var(--ink)">The days the support inbox exploded</div>
+    <div class="ticket u r" style="--d:0.6;display:block"><code>Feb 22, 2024</code> <b>359 chats</b> · 6.6× a normal day<br><span class="small" style="opacity:.75">Intercom itself went down. You put up a notice and called customers back one by one.</span></div>
+    <div class="ticket u r" style="--d:0.8;display:block"><code>Nov 18, 2025</code> <b>184 chats</b> · 2.4×<br><span class="small" style="opacity:.75">Cloudflare outage: Dashdoc down for everyone.</span></div>
+    <div class="ticket u r" style="--d:1.0;display:block"><code>May 14, 2025</code> <b>178 chats</b> · 3×<br><span class="small" style="opacity:.75">Nobody could create partners anymore.</span></div>
+    <div class="ticket u r" style="--d:1.2;display:block"><code>Jul 15, 2025</code> <b>164 chats</b> · 2.2×<br><span class="small" style="opacity:.75">500 errors all over the activity screens.</span></div>
+    <div class="ticket u r" style="--d:1.4;display:block"><code>Nov 13, 2024</code> <b>159 chats</b> · 3.3×<br><span class="small" style="opacity:.75">Red alert morning. You fired the Intercom "red alert" macro before most people had coffee.</span></div>
+    <p class="small r" style="--d:1.8;color:var(--ink)">Customer chats that day on Intercom, compared with a normal day.</p>
+  </section>
+
+  <!-- 8c. firefighter stats -->
+  <section class="slide" data-bg="linear-gradient(165deg,#0C2141,#7a1d1d 60%,#ff3b3b)">
+    <div class="kicker r">Your firefighter record</div>
+    <div class="h2 r" style="--d:.2">Always first on the scene 🚒</div>
+    <div class="grid2 r" style="--d:.5">
+      <div class="tile"><div class="v" data-count="83">0</div><div class="l">messages in #red-alert</div></div>
+      <div class="tile"><div class="v" data-count="42">0</div><div class="l">urgent tickets created</div></div>
+      <div class="tile"><div class="v" data-count="36">0</div><div class="l">incidents on incident.io since mid-2025</div></div>
+      <div class="tile"><div class="v">2 min</div><div class="l">from alert to "Roll back ongoing" (Nov 30, 2026)</div></div>
+    </div>
+    <div class="ticket u r" style="--d:1.1"><code>BUG-2308</code>As invited account, I can see all rates from all transports 😬</div>
+    <div class="ticket u r" style="--d:1.3"><code>BUG-5495</code>order_received emails are not sent since last deployment</div>
+  </section>
+
+  <section class="slide" data-music="chip" data-bg="radial-gradient(120% 80% at 50% 100%,#8B5CF6 0%,#3B64F4 40%,#0C2141 85%)">
+    <div class="kicker r">Track 2</div>
+    <div class="chap-emoji" aria-hidden="true">🎸</div>
+    <div class="h1 slam" style="--d:.3">Myriam<br>&amp; the devs</div>
+    <p class="p r" style="--d:1.1">Every ticket needs someone to fix it. Here's the band that played your songs.</p>
+  </section>
+
+  <!-- 9. impact -->
+  <section class="slide" data-bg="linear-gradient(165deg,#0C2141 0%,#1d3a8f 60%,#3B64F4)" data-confetti="1">
+    <div class="logo-bg spin" style="width:420px;right:-170px;bottom:-150px"><svg viewBox="0 0 60 51"><path fill="#fff" d="M42.1645 0.185486H7.59999C4.99697 0.185486 3.74369 3.37703 5.65116 5.14825L26.537 24.5423C27.6316 25.5587 27.9443 27.1657 27.3108 28.5184L18.6002 47.1167C18.1174 48.1476 18.4035 49.375 19.2924 50.0862C20.1021 50.7339 21.2306 50.8055 22.1156 50.2654L51.2432 32.489C56.4287 29.3243 59.592 23.6878 59.592 17.613C59.592 7.98805 51.7895 0.185486 42.1645 0.185486Z"/></svg></div>
+    <div class="kicker r">You were sampled by</div>
+    <div class="big slam" style="--d:.3;font-size:clamp(64px,22vw,110px)"><span data-count="49">0</span> devs</div>
+    <p class="p r" style="--d:.8">Your tickets inspired <b><span data-count="1168">0</span> merged pull requests</b> on GitHub.</p>
+    <div class="grid2 r" style="--d:1.1">
+      <div class="tile"><div class="v" style="color:var(--lime)">+<span data-count="218989">0</span></div><div class="l">lines of code added</div></div>
+      <div class="tile"><div class="v" style="color:var(--pink)">−<span data-count="93265">0</span></div><div class="l">lines deleted</div></div>
+    </div>
+    <p class="p r" style="--d:1.5">You basically wrote the bugfix roadmap.</p>
+  </section>
+
+  <!-- 9b. top collaborators -->
+  <section class="slide" data-bg="linear-gradient(165deg,#8B5CF6,#3B64F4 60%,#33E1FF)">
+    <div class="ring spin" style="width:440px;height:440px;right:-190px;top:-150px;color:#fff;border-width:28px;opacity:.12"></div>
+    <div class="kicker r">Your top collaborators</div>
+    <div class="h2 r" style="--d:.2">The devs who turned your tickets into fixes</div>
+    <div class="chart">
+      <div class="row r" style="--d:0.5"><div class="n">1</div><div class="bar"><i style="background:var(--lime)" data-w="100"></i><span style="color:var(--ink)">asadwan <em>98</em></span></div></div>
+      <div class="row r" style="--d:0.65"><div class="n">2</div><div class="bar"><i style="background:var(--pink)" data-w="94"></i><span>mattchete <em>92</em></span></div></div>
+      <div class="row r" style="--d:0.8"><div class="n">3</div><div class="bar"><i style="background:var(--orange)" data-w="88"></i><span>mblouin-12 <em>86</em></span></div></div>
+      <div class="row r" style="--d:0.95"><div class="n">4</div><div class="bar"><i style="background:var(--yellow)" data-w="66"></i><span style="color:var(--ink)">b0uh <em>65</em></span></div></div>
+      <div class="row r" style="--d:1.1"><div class="n">5</div><div class="bar"><i style="background:var(--cyan)" data-w="60"></i><span style="color:var(--ink)">dbarbeau <em>59</em></span></div></div>
+    </div>
+    <p class="small r" style="--d:1.3">Merged pull requests that mention one of your tickets.</p>
+    <p class="p r" style="--d:1.6">Plus <b>loicteixeira</b>, <b>GuillaumeVDN</b>, <b>AxelHaddad</b>, <b>Hazurl</b>, <b>manubb</b>… <b>49 devs</b> in total. A whole band. 🎸</p>
+  </section>
+
+  <!-- 10. fixed -->
+  <section class="slide" data-bg="linear-gradient(160deg,#C6F432,#33E1FF 70%)" data-dark="1">
+    <div class="ring spin" style="width:380px;height:380px;left:-150px;bottom:-140px;color:var(--ink);border-width:24px;opacity:.1"></div>
+    <div class="kicker r" style="color:var(--ink)">The happy ending</div>
+    <div class="big slam" style="--d:.3;color:var(--ink)"><span data-count="82">0</span>%</div>
+    <div class="h2 r" style="--d:.7;color:var(--ink)">of your tickets got fixed or done</div>
+    <div class="grid2 r" style="--d:1;color:var(--ink)">
+      <div class="tile" style="background:rgba(6,18,42,.12)"><div class="v" data-count="1070">0</div><div class="l">tickets closed ✅</div></div>
+      <div class="tile" style="background:rgba(6,18,42,.12)"><div class="v">~6 days</div><div class="l">median time to fix</div></div>
+      <div class="tile" style="background:rgba(6,18,42,.12)"><div class="v">&lt; 30 min</div><div class="l">fastest fixes (6 of them)</div></div>
+      <div class="tile" style="background:rgba(6,18,42,.12)"><div class="v">"Merge failed"</div><div class="l">shortest title, 12 characters</div></div>
+    </div>
+  </section>
+
+  <section class="slide" data-music="funk" data-bg="radial-gradient(120% 80% at 50% 100%,#FFD23F 0%,#FF4FA3 45%,#0C2141 90%)">
+    <div class="kicker r">Track 3</div>
+    <div class="chap-emoji" aria-hidden="true">💌</div>
+    <div class="h1 slam" style="--d:.3">Myriam<br>&amp; the customers</div>
+    <p class="p r" style="--d:1.1">Behind every ticket, a carrier on the phone. These are your biggest fans.</p>
+  </section>
+
+  <!-- 11. top artists = customers -->
+  <section class="slide" data-bg="linear-gradient(165deg,#FF4FA3,#ff7a59 60%,#FFD23F)">
+    <div class="kicker r">Your top artists</div>
+    <div class="h2 r" style="--d:.2">The customers you fought for the most</div>
+    <div class="chart">
+      <div class="row r" style="--d:.5"><div class="n">1</div><div class="bar"><i style="background:var(--ink)" data-w="100"></i><span>Vincent Logistics <em>77</em></span></div></div>
+      <div class="row r" style="--d:.65"><div class="n">2</div><div class="bar"><i style="background:var(--ink)" data-w="40"></i><span>Jacky Dufeu <em>21</em></span></div></div>
+      <div class="row r" style="--d:.8"><div class="n">3</div><div class="bar"><i style="background:var(--ink)" data-w="37"></i><span>Mauffrey <em>19</em></span></div></div>
+      <div class="row r" style="--d:.95"><div class="n">4</div><div class="bar"><i style="background:var(--ink)" data-w="30"></i><span>Transports Achatz <em>13</em></span></div></div>
+      <div class="row r" style="--d:1.1"><div class="n">5</div><div class="bar"><i style="background:var(--ink)" data-w="24"></i><span>Ortet LTS <em>8</em></span></div></div>
+    </div>
+    <p class="small r" style="--d:1.3">Tickets naming each customer.</p>
+    <p class="p r" style="--d:1.8">Special mention: your test account <span class="pill">Myriam Carrier</span> shows up in <b>24 tickets</b>. Your most loyal customer. 😄</p>
+  </section>
+
+  <!-- 11b. top fans -->
+  <section class="slide" data-bg="linear-gradient(160deg,#C6F432,#5bd36b 55%,#0C2141)" data-dark="1">
+    <div class="blob" style="width:220px;height:220px;background:#fff;left:-80px;top:-40px;opacity:.3"></div>
+    <div class="kicker r" style="color:var(--ink)">Your top fans 💌</div>
+    <div class="h2 r" style="--d:.2;color:var(--ink);font-size:clamp(22px,6.4vw,30px)">The customers you talked to the most on Intercom</div>
+    <div class="chart compact">
+      <div class="row r" style="--d:0.40"><div class="n" style="color:var(--ink)">1</div><div class="bar"><i style="background:var(--ink)" data-w="100"></i><span>Marie-Jeanne Fournard <em>59</em></span></div></div>
+      <div class="row r" style="--d:0.50"><div class="n" style="color:var(--ink)">2</div><div class="bar"><i style="background:var(--ink)" data-w="83"></i><span>Christoph Mennicken · Vincent Logistics <em>49</em></span></div></div>
+      <div class="row r" style="--d:0.60"><div class="n" style="color:var(--ink)">3</div><div class="bar"><i style="background:var(--ink)" data-w="73"></i><span>Fabien Gaide <em>43</em></span></div></div>
+      <div class="row r" style="--d:0.70"><div class="n" style="color:var(--ink)">4</div><div class="bar"><i style="background:var(--ink)" data-w="61"></i><span>Ralph Achatz · Transports Achatz <em>36</em></span></div></div>
+      <div class="row r" style="--d:0.80"><div class="n" style="color:var(--ink)">5</div><div class="bar"><i style="background:var(--ink)" data-w="59"></i><span>Jessica Durwael <em>35</em></span></div></div>
+      <div class="row r" style="--d:0.90"><div class="n" style="color:var(--ink)">6</div><div class="bar"><i style="background:var(--ink)" data-w="59"></i><span>Stéphanie Collet <em>35</em></span></div></div>
+      <div class="row r" style="--d:1.00"><div class="n" style="color:var(--ink)">7</div><div class="bar"><i style="background:var(--ink)" data-w="58"></i><span>Fabienne Montas <em>34</em></span></div></div>
+      <div class="row r" style="--d:1.10"><div class="n" style="color:var(--ink)">8</div><div class="bar"><i style="background:var(--ink)" data-w="56"></i><span>Pascal Senechaud <em>33</em></span></div></div>
+      <div class="row r" style="--d:1.20"><div class="n" style="color:var(--ink)">9</div><div class="bar"><i style="background:var(--ink)" data-w="53"></i><span>Sylvie Gilbert <em>31</em></span></div></div>
+      <div class="row r" style="--d:1.30"><div class="n" style="color:var(--ink)">10</div><div class="bar"><i style="background:var(--ink)" data-w="51"></i><span>Didier Glesner <em>30</em></span></div></div>
+    </div>
+    <p class="small r" style="--d:1.5;color:var(--ink)">Intercom conversations with each customer.</p>
+    <p class="p r" style="--d:1.4"><b>9,144</b> conversations closed by you since day one, rated <b>4.3/5</b> by customers. ⭐</p>
+  </section>
+
+  <!-- 12. harvestr + intercom -->
+  <section class="slide" data-bg="linear-gradient(170deg,#3B64F4,#8B5CF6 70%,#FF4FA3)">
+    <div class="blob" style="width:220px;height:220px;background:var(--cyan);right:-80px;bottom:-40px;opacity:.45"></div>
+    <div class="kicker r">The customers' voice</div>
+    <div class="h2 r" style="--d:.2">You also pushed customer ideas to Product.</div>
+    <div class="tile r" style="--d:.5"><div class="v"><span data-count="114">0</span></div><div class="l">customer feedbacks sent to Product (Harvestr)</div></div>
+    <div class="tile r" style="--d:.8"><div class="v"><span data-count="70066">0</span></div><div class="l">Intercom chats handled by Support in your 4 years</div></div>
+  </section>
+
+  <!-- 13. AI era -->
+  <section class="slide" data-bg="linear-gradient(160deg,#06122a,#0C2141 40%,#3B64F4)" data-confetti="1">
+    <div class="marquee" style="top:8%">FIN · DASH · TRUCKY · FIN · DASH · TRUCKY · FIN · DASH · TRUCKY ·</div>
+    <div class="kicker r">2025–2026: your AI era 🤖</div>
+    <div class="h2 r" style="--d:.2">You're the one who set up <span class="hl">Fin</span>, our AI support agent.</div>
+    <div class="grid2 r" style="--d:.5">
+      <div class="tile"><div class="v" data-count="16117">0</div><div class="l">conversations handled by Fin since Aug 2025</div></div>
+      <div class="tile"><div class="v" data-count="7664">0</div><div class="l">resolved without a human</div></div>
+    </div>
+    <p class="p r" style="--d:.9">Now: <b>Fin vs Dash</b> benchmarks, and your own AI sidekick channel <span class="pill">#myriam-smart-trucky</span></p>
+    <p class="quote r" style="--d:1.2;color:var(--lime)">"Trucky, give me the log."</p>
+  </section>
+
+  <section class="slide" data-music="pop" data-bg="radial-gradient(120% 80% at 50% 100%,#FF8A3D 0%,#8B5CF6 45%,#0C2141 90%)">
+    <div class="kicker r">Track 4</div>
+    <div class="chap-emoji" aria-hidden="true">💙</div>
+    <div class="h1 slam" style="--d:.3">Myriam<br>&amp; the family</div>
+    <p class="p r" style="--d:1.1">Enough numbers. Here are the people who got to work with you.</p>
+  </section>
+
+  <!-- 13b. memories -->
+  <section class="slide" data-bg="linear-gradient(165deg,#FF8A3D,#FF4FA3 60%,#8B5CF6)">
+    <div class="kicker r" style="">Your Dashdoc family 💙</div>
+    
+    <div class="collage">
+      <figure class="polaroid" style="--d:0.4;--rot:-4deg"><img src="photos/sem-2023-crowd.jpg" alt="" loading="lazy"><figcaption>All hands, 2023</figcaption></figure><figure class="polaroid" style="--d:0.8;--rot:4deg"><img src="photos/sem-2023-room.jpg" alt="" loading="lazy"><figcaption>Seminar 2023</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="linear-gradient(165deg,#8B5CF6,#FF4FA3 60%,#FF8A3D)">
+    <div class="kicker r" style="">Your Dashdoc family 💙</div>
+    <div class="h2 r" style="--d:.15">Your colleagues, from Nantes to Paris 🎄</div>
+    <div class="collage">
+      <figure class="polaroid" style="--d:0.4;--rot:-4deg"><img src="photos/xmas-2023-nantes.jpg" alt="" loading="lazy"><figcaption>Team Nantes, Christmas 2023</figcaption></figure><figure class="polaroid" style="--d:0.8;--rot:4deg"><img src="photos/xmas-2023-paris.jpg" alt="" loading="lazy"><figcaption>Team Paris, Christmas 2023</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="linear-gradient(165deg,#33E1FF,#3B64F4 60%,#0C2141)">
+    <div class="kicker r" style="">Your Dashdoc family 💙</div>
+    
+    <div class="collage">
+      <figure class="polaroid" style="--d:0.4;--rot:-4deg"><img src="photos/sem-2024-crowd.jpg" alt="" loading="lazy"><figcaption>Party mode, 2024</figcaption></figure><figure class="polaroid" style="--d:0.8;--rot:4deg"><img src="photos/sem-2024-beach.jpg" alt="" loading="lazy"><figcaption>Beach crew, 2024</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="linear-gradient(165deg,#C6F432,#33E1FF 60%,#3B64F4)" data-dark="1">
+    <div class="kicker r" style="color:var(--ink)">Your Dashdoc family 💙</div>
+    <div class="h2 r" style="--d:.15;color:var(--ink)">Your team: Support &amp; CS</div>
+    <div class="collage">
+      <figure class="polaroid" style="--d:0.4;--rot:-4deg"><img src="photos/support-2025-1.jpg" alt="" loading="lazy"><figcaption>Integration &amp; Support, 2025</figcaption></figure><figure class="polaroid" style="--d:0.8;--rot:4deg"><img src="photos/cs-2025-1.jpg" alt="" loading="lazy"><figcaption>The CS family, 2025</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="linear-gradient(165deg,#ff3b3b,#FF4FA3 55%,#8B5CF6)">
+    <div class="kicker r">Your Dashdoc family 💙</div>
+    <div class="h2 r" style="--d:.15">Christmas 2025 🎄</div>
+    <div class="collage">
+      <figure class="polaroid" style="--d:0.4;--rot:-4deg"><img src="photos/xmas-2025-1.jpg" alt="" loading="lazy"><figcaption>Cheers! Christmas 2025</figcaption></figure><figure class="polaroid" style="--d:0.8;--rot:4deg"><img src="photos/xmas-2025-2.jpg" alt="" loading="lazy"><figcaption>Christmas party, 2025</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="linear-gradient(165deg,#FFD23F,#FF8A3D 55%,#FF4FA3)" data-dark="1">
+    <div class="kicker r" style="color:var(--ink)">Your Dashdoc family 💙</div>
+    <div class="h2 r" style="--d:.15;color:var(--ink)">Your CS crew 🍝</div>
+    <div class="collage">
+      <figure class="polaroid" style="--d:0.4;--rot:-4deg"><img src="photos/cs-2026-IMG_3250.jpg" alt="" loading="lazy"><figcaption>Pasta masterclass, January 2026</figcaption></figure><figure class="polaroid" style="--d:0.8;--rot:4deg"><img src="photos/cs-2026-IMG_4544.jpg" alt="" loading="lazy"><figcaption>Aperitivo time, January 2026</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="linear-gradient(165deg,#FF4FA3,#8B5CF6 60%,#3B64F4)" data-confetti="1">
+    <div class="kicker r">Myriam in pictures 📸</div>
+    <div class="h2 r" style="--d:.15">And the star of the show 💙</div>
+    <div class="collage">
+      <figure class="polaroid portrait" style="--d:0.4;--rot:-4deg"><img src="photos/myriam-helene-1.jpg" alt="" loading="lazy"><figcaption>All smiles 😊</figcaption></figure><figure class="polaroid" style="--d:0.8;--rot:4deg"><img src="photos/myriam-helene-2.jpg" alt="" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="linear-gradient(165deg,#0C2141,#3B64F4 60%,#FF4FA3)" data-confetti="1">
+    <div class="kicker r" style="">Your Dashdoc family 💙</div>
+    <div class="h2 r" style="--d:.15">From the whole Dashdoc family: thank you, Myriam 💙</div>
+    <div class="collage">
+      <figure class="polaroid" style="--d:0.4;--rot:-4deg"><img src="photos/team-2025-warm.jpg" alt="" loading="lazy"><figcaption>Dashdoc, 2025</figcaption></figure><figure class="polaroid" style="--d:0.8;--rot:4deg"><img src="photos/team-2025-party.jpg" alt="" loading="lazy"><figcaption>…and in costumes, 2025</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 14. summary card -->
+  <section class="slide" data-bg="radial-gradient(90% 60% at 50% 0%,#FF4FA3 0%,#8B5CF6 40%,#0C2141 90%)" data-confetti="1">
+    <div class="kicker r">Your 4 years, in one card</div>
+    <div class="card pop" style="--d:.3">
+      <div class="logo-bg" style="width:220px;right:-70px;top:-50px;opacity:.12"><svg viewBox="0 0 60 51"><path fill="#fff" d="M42.1645 0.185486H7.59999C4.99697 0.185486 3.74369 3.37703 5.65116 5.14825L26.537 24.5423C27.6316 25.5587 27.9443 27.1657 27.3108 28.5184L18.6002 47.1167C18.1174 48.1476 18.4035 49.375 19.2924 50.0862C20.1021 50.7339 21.2306 50.8055 22.1156 50.2654L51.2432 32.489C56.4287 29.3243 59.592 23.6878 59.592 17.613C59.592 7.98805 51.7895 0.185486 42.1645 0.185486Z"/></svg></div>
+      <div class="top">
+        <img src="https://avatars.slack-edge.com/2024-08-14/7559009868551_10b806cdbade1dd79707_original.png" alt="" onerror="this.remove()">
+        <div><div class="h2" style="font-size:22px">Myriam Roué</div><div class="small">Support N2 lead · Queen Mimy 👑</div></div>
+      </div>
+      <div class="cols2">
+        <div><h4>Top words</h4><ol><li><span>1</span>can't</li><li><span>2</span>transport</li><li><span>3</span>displayed</li><li><span>4</span>invoice</li><li><span>5</span>wrong</li></ol></div>
+        <div><h4>Top artists</h4><ol><li><span>1</span>Vincent Logistics</li><li><span>2</span>Jacky Dufeu</li><li><span>3</span>Mauffrey</li><li><span>4</span>Achatz</li><li><span>5</span>Ortet LTS</li></ol></div>
+      </div>
+      <div class="cols2" style="margin-top:12px">
+        <div><h4>Top fans</h4><ol><li><span>1</span>Marie-Jeanne Fournard</li><li><span>2</span>Christoph Mennicken</li><li><span>3</span>Fabien Gaide</li></ol></div>
+        <div><h4>Top devs</h4><ol><li><span>1</span>asadwan</li><li><span>2</span>mattchete</li><li><span>3</span>mblouin-12</li></ol></div>
+      </div>
+      <div class="bigline">
+        <div><b style="color:var(--lime)">1,302</b>tickets created</div>
+        <div><b style="color:var(--pink)">1,168</b>PRs they inspired</div>
+        <div><b style="color:var(--cyan)">1 in 5</b>Dashdoc bugs</div>
+        <div><b style="color:var(--yellow)">16k</b>customer chats answered by Fin, the AI bot she set up</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15a. messages -->
+  <section class="slide interactive" data-bg="linear-gradient(170deg,#8B5CF6,#3B64F4 45%,#0C2141 90%)" data-confetti="1">
+    <div class="kicker r">Happy Dashversary 🎉</div>
+    <div class="h2 r" style="--d:.15">Messages from your Dashdoc family 💌</div>
+    <div id="gb-list" class="r" style="--d:.35;max-height:58vh"></div>
+    <button class="small" id="back-card" style="background:none;border:0;color:#fff;text-align:left;cursor:pointer;text-decoration:underline">← Back to the summary card</button>
+  </section>
+
+  <!-- 15b. leave a word -->
+  <section class="slide interactive" data-bg="linear-gradient(170deg,#3B64F4,#0C2141 70%)">
+    <div class="kicker r">Your turn ✍️</div>
+    <div class="h2 r" style="--d:.15">Leave a word for Myriam</div>
+    <form id="gb-form" class="r" style="--d:.3">
+      <textarea id="gb-text" maxlength="280" placeholder="Thanks for the 1,302 tickets, Queen Mimy…" style="min-height:140px"></textarea>
+      <button class="cta" type="submit" style="align-self:flex-start;padding:12px 20px;font-size:14px">Send 💙</button>
+    </form>
+  </section>
+
+  <!-- 16. that's a wrap -->
+  <section class="slide interactive" id="wrap-end" data-music="epic" data-bg="radial-gradient(90% 60% at 50% 0%,#C6F432 0%,#3B64F4 45%,#0C2141 95%)" data-confetti="1">
+    <div class="mlg" aria-hidden="true">
+      <div class="mlg-rainbow"></div>
+      <div class="mlg-face"><img src="photos/myriam-avatar.png" alt=""><svg class="dwi" viewBox="0 0 24 6" shape-rendering="crispEdges"><g fill="#000"><rect x="0" y="0" width="24" height="1"/><rect x="2" y="1" width="9" height="2"/><rect x="3" y="3" width="7" height="1"/><rect x="4" y="4" width="5" height="1"/><rect x="13" y="1" width="9" height="2"/><rect x="14" y="3" width="7" height="1"/><rect x="15" y="4" width="5" height="1"/><rect x="11" y="1" width="2" height="1"/></g><g fill="#fff"><rect x="3" y="1" width="2" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="14" y="1" width="2" height="1"/><rect x="16" y="2" width="1" height="1"/></g></svg></div>
+      <span class="boom" style="--x:-8%;--y:8%;--t:0s">💥</span><span class="boom" style="--x:78%;--y:0%;--t:.35s">💥</span><span class="boom" style="--x:-4%;--y:70%;--t:.7s">🔥</span><span class="boom" style="--x:82%;--y:66%;--t:.2s">💯</span><span class="boom" style="--x:36%;--y:-14%;--t:.55s">🌈</span>
+    </div>
+    <div class="h1 slam" style="--d:.3;font-size:clamp(34px,10vw,52px)">Happy DashBirthday Myriam!</div>
+    <div class="r" style="--d:1.1;display:flex;flex-direction:column;gap:10px">
+      <button class="cta" id="replay" style="width:100%;justify-content:center">↺ Replay</button>
+      <button class="cta dl-btn" style="width:100%;justify-content:center;background:rgba(255,255,255,.15);color:#fff;box-shadow:none">⬇ Download</button>
+    </div>
+  </section>
+
+  <div class="tapzone" id="tap"></div>
+  <div id="nav"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+  <div id="paused">❚❚ Paused</div>
+  <div id="hint">Click to pause · ‹ › or arrow keys to navigate</div>
+</div>
+
+<script src="/ship.js"></script>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stage = document.getElementById("stage");
+const slides = [...document.querySelectorAll(".slide")];
+const bars = document.getElementById("bars");
+const DURATION = 11000;
+slides.forEach(() => { const s = document.createElement("span"); s.innerHTML = "<i></i>"; bars.appendChild(s); });
+const fills = [...bars.querySelectorAll("i")];
+
+let idx = 0, startedAt = 0, elapsed = 0, paused = false, raf = 0;
+
+function countUp(el) {
+  const target = +el.dataset.count, dur = 2000, t0 = performance.now();
+  const delay = parseFloat(getComputedStyle(el.closest("[style*='--d']") || el).getPropertyValue("--d")) || 0;
+  const fmt = (n) => n.toLocaleString(lang === "fr" ? "fr-FR" : "en-US").replace(/[\u202f\u00a0]/g, "\u00a0");
+  el.textContent = "0";
+  setTimeout(() => {
+    const t1 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t1) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(Math.round(target * e));
+      if (p < 1 && slides[idx].contains(el)) requestAnimationFrame(step);
+      else el.textContent = fmt(target);
+    };
+    requestAnimationFrame(step);
+  }, delay * 1100);
+}
+
+function show(i) {
+  idx = Math.max(0, Math.min(slides.length - 1, i));
+  document.getElementById("stage").classList.toggle("quake", slides[idx].id === "wrap-end");
+  partyMode(slides[idx].id === "wrap-end");
+  slides.forEach((s, k) => {
+    s.classList.toggle("active", k === idx);
+    fills[k].style.width = k < idx ? "100%" : "0";
+  });
+  const s = slides[idx];
+  s.style.background = s.dataset.bg;
+  // restart CSS animations
+  s.querySelectorAll(".r,.pop,.slam").forEach((el) => { el.style.animation = "none"; el.offsetHeight; el.style.animation = ""; });
+  s.querySelectorAll(".bar i").forEach((el) => { el.style.width = "0"; requestAnimationFrame(() => requestAnimationFrame(() => el.style.width = el.dataset.w + "%")); });
+  s.querySelectorAll(".col i").forEach((el) => { el.style.height = "0"; requestAnimationFrame(() => requestAnimationFrame(() => el.style.height = el.dataset.h + "%")); });
+  s.querySelectorAll("[data-count]").forEach(countUp);
+  if (s.dataset.confetti) burst();
+  document.getElementById("topline").style.color = s.dataset.dark ? "#06122a" : "#fff";
+  document.querySelectorAll(".tapzone").forEach((z) => z.style.display = s.classList.contains("interactive") ? "none" : "");
+  elapsed = 0; startedAt = performance.now();
+}
+
+function tick(now) {
+  const s = slides[idx];
+  if (!paused && !s.classList.contains("interactive")) {
+    const t = elapsed + (now - startedAt);
+    fills[idx].style.width = Math.min(100, (t / DURATION) * 100) + "%";
+    if (t >= DURATION) { show(idx + 1); }
+  } else if (!paused) { startedAt = now; }
+  raf = requestAnimationFrame(tick);
+}
+
+let sticky = false, holding = false, holdUsed = false;
+function pause(v) {
+  if (v === paused) return;
+  if (v) elapsed += performance.now() - startedAt; else startedAt = performance.now();
+  paused = v;
+}
+function setSticky(v) {
+  sticky = v;
+  pause(v || holding);
+  const b = document.getElementById("pause");
+  b.textContent = v ? t("play") : t("pause");
+  b.classList.toggle("on", v);
+  document.getElementById("paused").classList.toggle("show", v);
+}
+
+document.getElementById("next").addEventListener("click", (e) => { e.stopPropagation(); show(idx + 1); });
+document.getElementById("prev").addEventListener("click", (e) => { e.stopPropagation(); show(idx - 1); });
+document.getElementById("tap").addEventListener("click", () => setSticky(!sticky));
+document.getElementById("pause").addEventListener("click", (e) => { e.stopPropagation(); setSticky(!sticky); });
+document.getElementById("start").addEventListener("click", () => { show(1); startMusic(); });
+const music = (() => {
+  let ctx, master, noise, dist, timer, next = 0, step = 0, on = false, genre = "pop";
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const GENRES = {
+    pop: { bpm: 120 },
+    techno: { bpm: 126 },
+    rock: { bpm: 138 },
+    funk: { bpm: 116 },
+    chip: { bpm: 150 },
+    epic: { bpm: 128 },
+  };
+  const stepDur = () => 60 / GENRES[genre].bpm / 4;
+  function currentGenre() {
+    for (let i = idx; i >= 0; i--) if (slides[i].dataset.music) return slides[i].dataset.music;
+    return "pop";
+  }
+  function tone(type, f, t, d, g, cutoff, q, dest) {
+    const o = ctx.createOscillator(), a = ctx.createGain(), fl = ctx.createBiquadFilter();
+    o.type = type; o.frequency.value = f;
+    fl.type = "lowpass"; fl.frequency.value = cutoff || 4000; fl.Q.value = q || 0.7;
+    a.gain.setValueAtTime(0.0001, t);
+    a.gain.exponentialRampToValueAtTime(g, t + 0.008);
+    a.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(fl).connect(a).connect(dest || master);
+    o.start(t); o.stop(t + d + 0.05);
+  }
+  function noiseHit(t, d, g, type, freq) {
+    const src = ctx.createBufferSource(), a = ctx.createGain(), fl = ctx.createBiquadFilter();
+    src.buffer = noise; fl.type = type; fl.frequency.value = freq;
+    a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(0.001, t + d);
+    src.connect(fl).connect(a).connect(master); src.start(t); src.stop(t + d + 0.02);
+  }
+  function kick(t, g = 0.9) {
+    const o = ctx.createOscillator(), a = ctx.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+    o.connect(a).connect(master); o.start(t); o.stop(t + 0.3);
+  }
+  const hat = (t, g, open) => noiseHit(t, open ? 0.18 : 0.045, g, "highpass", 7500);
+  const clap = (t, g = 0.35) => noiseHit(t, 0.16, g, "bandpass", 1600);
+  function snare(t) { noiseHit(t, 0.18, 0.4, "bandpass", 2200); tone("triangle", 190, t, 0.1, 0.25, 3000); }
+  const crash = (t) => noiseHit(t, 1.2, 0.18, "highpass", 5000);
+  function power(root, t, d, g) { [0, 7, 12].forEach((iv) => tone("sawtooth", hz(root + iv), t, d, g, 2600, 0.7, dist)); }
+
+  const POP = { roots: [60, 55, 57, 53], chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]],
+    A: [72, 0, 76, 79, 0, 76, 74, 0, 71, 0, 74, 79, 0, 74, 71, 0, 72, 0, 76, 81, 0, 79, 76, 0, 77, 0, 76, 74, 0, 72, 69, 0],
+    B: [79, 79, 0, 81, 79, 0, 76, 0, 74, 74, 0, 76, 74, 0, 71, 0, 72, 72, 0, 76, 79, 0, 81, 0, 77, 0, 76, 0, 74, 0, 72, 0] };
+  const TECHNO = { roots: [45, 45, 43, 41], acid: [0, 0, 12, 0, 7, 0, 12, 10, 0, 0, 12, 0, 3, 0, 7, 12],
+    arp: [69, 72, 76, 81, 76, 72, 69, 72] };
+  const ROCK = { A: [40, 40, 43, 45], B: [40, 38, 36, 38],
+    lead: [76, 0, 79, 0, 81, 79, 76, 0, 74, 0, 76, 0, 79, 0, 76, 74] };
+  const FUNK = { roots: [38, 43, 40, 45], chords: [[62, 65, 69, 72], [55, 59, 62, 65], [64, 67, 71, 74], [57, 61, 64, 67]],
+    lead: [74, 0, 77, 79, 0, 81, 0, 79, 77, 0, 74, 0, 72, 74, 0, 0] };
+
+  const CHIP = { roots: [57, 53, 48, 55], arp: [0, 4, 7, 12, 7, 4],
+    A: [81, 0, 79, 81, 0, 76, 0, 72, 74, 0, 76, 0, 79, 0, 76, 0],
+    B: [84, 83, 81, 0, 79, 0, 81, 83, 84, 0, 88, 0, 86, 84, 83, 0] };
+  function play(t, s, bar) {
+    const section = Math.floor(bar / 8) % 2 ? "B" : "A";
+    const fill = bar % 8 === 7 && s >= 12;
+    if (genre === "pop") {
+      const b = bar % 4, ch = POP.chords[b];
+      if (s % 4 === 0) kick(t, 0.8);
+      if (s === 4 || s === 12) clap(t);
+      if (s % 2 === 0) hat(t, s % 4 === 2 ? 0.1 : 0.04);
+      if (s % 2 === 0) tone("triangle", hz(POP.roots[b] - 24), t, stepDur() * 1.8, 0.35, 900);
+      if (s % 4 === 2) ch.forEach((n) => tone("triangle", hz(n), t, stepDur() * 2.5, 0.07, 3000));
+      const mel = POP[section][((bar % 2) * 16 + s) >> 1];
+      if (s % 2 === 0 && mel) tone("square", hz(mel), t, stepDur() * 1.6, 0.045, 2600);
+      if (fill) snare(t);
+    } else if (genre === "techno") {
+      const root = TECHNO.roots[Math.floor(bar / 2) % 4];
+      kick(t, s % 4 === 0 ? 0.95 : 0);
+      if (s % 4 === 2) hat(t, 0.13, true);
+      hat(t, 0.025);
+      if (bar % 8 >= 2 && (s === 4 || s === 12)) clap(t, 0.28);
+      const sweep = 500 + 1800 * (0.5 + 0.5 * Math.sin((bar * 16 + s) / 20));
+      tone("sawtooth", hz(root + TECHNO.acid[s]), t, stepDur() * 0.9, 0.16, sweep, 9);
+      if (section === "B" && s % 2 === 0) tone("square", hz(TECHNO.arp[(s >> 1) % 8] + (bar % 2 ? 2 : 0)), t, stepDur() * 1.2, 0.035, 3200);
+      if (fill && s % 2 === 0) clap(t, 0.2);
+    } else if (genre === "rock") {
+      const root = ROCK[section][bar % 4];
+      if (s === 0 || s === 8 || s === 10) kick(t, 0.9);
+      if (s === 4 || s === 12) snare(t);
+      if (s % 2 === 0) hat(t, 0.07);
+      if (s % 2 === 0) power(root, t, stepDur() * 1.7, 0.05);
+      if (s % 2 === 0) tone("sawtooth", hz(root - 12), t, stepDur() * 1.7, 0.2, 700);
+      if (section === "B" && ROCK.lead[s]) tone("square", hz(ROCK.lead[s]), t, stepDur() * 1.8, 0.05, 2400, 0.7, dist);
+      if (fill) snare(t);
+      if (s === 0 && bar % 4 === 0) crash(t);
+    } else if (genre === "epic") {
+      const b = bar % 4, prog = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]], ch = prog[b];
+      const phase = bar % 16, build = phase >= 4 && phase < 8, drop = phase >= 8;
+      const lead = [76, 0, 76, 79, 0, 76, 74, 72, 72, 0, 72, 74, 0, 76, 0, 0, 77, 0, 77, 76, 0, 74, 72, 74, 79, 0, 79, 76, 0, 74, 72, 0];
+      if (drop || phase < 4) { if (s % 4 === 0) kick(t, 1); }
+      if (build) { if (s % (phase < 6 ? 4 : phase < 7 ? 2 : 1) === 0) snare(t); }
+      if (drop && (s === 4 || s === 12)) clap(t, 0.4);
+      if (drop && s % 4 === 2) hat(t, 0.14, true);
+      if (s === 0 && (phase === 0 || phase === 8)) crash(t);
+      const pump = s % 4 === 0 ? 0.01 : 0.045;
+      if (s % 2 === 0) ch.forEach((n) => [-0.12, 0.12].forEach((dt) => tone("sawtooth", hz(n + dt), t, stepDur() * 1.9, drop ? pump : 0.02, build ? 800 + (phase - 4) * 700 + s * 40 : 3000)));
+      if (s % 2 === 0) tone("sawtooth", hz(ch[0] - 24), t, stepDur() * 1.8, drop ? 0.22 : 0.12, 700);
+      const m = lead[(bar % 2) * 16 + s];
+      if (m && (drop || phase < 4)) [-0.15, 0, 0.15].forEach((dt) => tone("sawtooth", hz(m + 12 + dt), t, stepDur() * 1.7, drop ? 0.04 : 0.025, 5000));
+        } else if (genre === "chip") {
+      const b = bar % 4, root = CHIP.roots[b];
+      if (s % 4 === 0) kick(t, 0.6);
+      if (s === 4 || s === 12) noiseHit(t, 0.09, 0.3, "highpass", 3000);
+      if (s % 2 === 1) noiseHit(t, 0.02, 0.06, "highpass", 9000);
+      tone("square", hz(root + 12 + CHIP.arp[s % 6]), t, stepDur() * 0.8, 0.035, 6000);
+      if (s % 2 === 0) tone("triangle", hz(root - 12 + (s % 4 === 2 ? 12 : 0)), t, stepDur() * 1.6, 0.3, 3000);
+      const mel = CHIP[section][s];
+      if (mel && bar % 8 >= 2) tone("square", hz(mel), t, stepDur() * 1.5, 0.05, 7000);
+      if (fill) tone("square", hz(96 - (s - 12) * 5), t, stepDur() * 0.9, 0.04, 8000);
+    } else {
+      const b = bar % 4, root = FUNK.roots[b];
+      if (s % 4 === 0) kick(t, 0.85);
+      if (s === 4 || s === 12) clap(t, 0.3);
+      if (s % 4 === 2) hat(t, 0.12, true); else hat(t, 0.035);
+      if (s % 2 === 0) tone("sawtooth", hz(root - 12 + (s % 4 === 2 ? 12 : 0)), t, stepDur() * 1.4, 0.18, 900, 3);
+      if (s === 3 || s === 6 || s === 11 || s === 14) FUNK.chords[b].forEach((n) => tone("square", hz(n), t, stepDur() * 0.9, 0.025, 2200));
+      if (section === "B" && FUNK.lead[s]) tone("triangle", hz(FUNK.lead[s] + (b === 2 ? 2 : 0)), t, stepDur() * 1.5, 0.08, 3000);
+      if (fill) snare(t);
+    }
+  }
+  function schedule() {
+    while (next < ctx.currentTime + 0.12) {
+      const s = step % 16;
+      if (s === 0) {
+        const g = currentGenre();
+        if (g !== genre) { genre = g; step = 0; crash(next); }
+      }
+      play(next, step % 16, Math.floor(step / 16));
+      next += stepDur(); step++;
+    }
+  }
+  return {
+    get on() { return on; },
+    start() {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain(); master.gain.value = 0.38; master.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate * 1.3, ctx.sampleRate);
+        const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        dist = ctx.createWaveShaper();
+        const curve = new Float32Array(1024);
+        for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; curve[i] = Math.tanh(4 * x); }
+        dist.curve = curve; dist.connect(master);
+      }
+      genre = currentGenre(); step = 0;
+      ctx.resume(); next = ctx.currentTime + 0.05; on = true;
+      clearInterval(timer); timer = setInterval(schedule, 25);
+    },
+    stop() { on = false; clearInterval(timer); if (ctx) ctx.suspend(); },
+  };
+})();
+function renderMusicBtn() { const b = document.getElementById("music"); b.textContent = (music.on ? "🔊 " : "🔇 ") + T[lang].music; b.classList.toggle("on", music.on); }
+let musicMuted = false;
+const autoStartMusic = () => { if (!musicMuted) startMusic(); };
+["pointerdown", "keydown", "touchstart"].forEach((ev) => document.addEventListener(ev, autoStartMusic, { once: true, capture: true }));
+function startMusic() { if (!music.on) { music.start(); renderMusicBtn(); } }
+document.getElementById("music").addEventListener("click", (e) => { e.stopPropagation(); if (music.on) { musicMuted = true; music.stop(); } else { musicMuted = false; music.start(); } renderMusicBtn(); });
+document.getElementById("replay").addEventListener("click", () => show(0));
+const gbIndex = () => slides.findIndex((x) => x.contains(document.getElementById("gb-list")));
+document.getElementById("back-card").addEventListener("click", () => show(gbIndex() - 1));
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.key === "ArrowRight") show(idx + 1);
+  if (e.key === "ArrowLeft") show(idx - 1);
+  if (e.key === " " || e.key === "p" || e.key === "k") { e.preventDefault(); setSticky(!sticky); }
+});
+setTimeout(() => document.getElementById("hint").style.opacity = 0, 9000);
+
+/* ---------- confetti ---------- */
+const cv = document.getElementById("confetti"), cx = cv.getContext("2d");
+let parts = [], confRaf = 0;
+const COLORS = ["#C6F432","#FF4FA3","#FF8A3D","#33E1FF","#FFD23F","#ffffff","#3B64F4"];
+function resize() { cv.width = stage.clientWidth * devicePixelRatio; cv.height = stage.clientHeight * devicePixelRatio; }
+addEventListener("resize", resize); resize();
+function burst(ox = .5, oy = .35, n = 140) {
+  const W = cv.width, H = cv.height;
+  for (let i = 0; i < n; i++) parts.push({
+    x: W * ox + (Math.random() - .5) * W * .15, y: H * oy,
+    vx: (Math.random() - .5) * 18 * devicePixelRatio, vy: (-Math.random() * 16 - 6) * devicePixelRatio,
+    w: (6 + Math.random() * 8) * devicePixelRatio, h: (8 + Math.random() * 10) * devicePixelRatio,
+    r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: COLORS[i % COLORS.length], life: 0,
+  });
+  if (!confRaf) confRaf = requestAnimationFrame(drawConfetti);
+}
+function drawConfetti() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach((p) => {
+    p.vy += .45 * devicePixelRatio; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+    cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.life / 6))); cx.restore();
+  });
+  parts = parts.filter((p) => p.y < cv.height + 40);
+  confRaf = parts.length ? requestAnimationFrame(drawConfetti) : 0;
+  if (!parts.length) cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+let partyTimer = 0;
+function partyMode(on) {
+  clearInterval(partyTimer);
+  if (!on) return;
+  const pop = () => { if (parts.length < 900) burst(.1 + Math.random() * .8, .15 + Math.random() * .5, 70); };
+  pop(); pop(); pop();
+  partyTimer = setInterval(pop, 450);
+}
+
+/* ---------- ship: greeting + guestbook ---------- */
+const FR = {"4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS · 4 YEARS ·": "4 ANS · 4 ANS · 4 ANS · 4 ANS · 4 ANS · 4 ANS · 4 ANS · 4 ANS · ", "Happy 4th Dashversary 👑": "Joyeux 4e Dashversaire 👑", "Myriam'sDashdocWrapped": "Le<br><span class=\"hl\">Dashdoc<\/span><br>Wrapped de Myriam", "Dec 2022 → Dec 2026. Four years of bugs hunted, customers saved and fires put out. Let's press play.": "Déc. 2022 → déc. 2026. Quatre ans de bugs traqués, de clients sauvés et d'incendies éteints. On lance la lecture ?", "▶ Play the story": "▶ Lancer l'histoire", "It all started on": "Tout a commencé en", "December 2022": "Décembre 2022", "Since then, you've spent": "Depuis, tu as passé", "days at Dashdoc": "jours chez Dashdoc", "As Support N2 lead. Or, as #random calls you: \"Queen Mimy\". You even have your own emoji. :la_my:": "En tant que <b>référente Support N2<\/b>. Ou, comme dit #random : <b>« Queen Mimy »<\/b>. Tu as même ton propre emoji. <span class=\"pill\">:la_my:<\/span>", "This morning you asked: \"How many bug tickets in 4 years? I can't imagine 😂\"": "Ce matin, tu demandais : « Combien de tickets bug en 4 ans ? J'imagine même pas 😂 »", "Well. Here it is.": "Eh bien. Les voilà.", "Linear tickets created": "tickets Linear créés", "🛠 ops requests": "🛠 demandes ops", "≈1.3": "≈1,3", "tickets / working day": "tickets par jour ouvré", "Let's put it in perspective": "Remettons ça en perspective", "You created more bugs than there were working days.": "Tu as créé plus de bugs qu'il n'y a eu de jours ouvrés.", "Bugs you filed 1,187": "Bugs créés <em>1 187<\/em>", "Weekdays in 4 years 1,043": "Jours ouvrés en 4 ans <em>1 043<\/em>", "Holidays included. Weekends excluded. Bugs: never on vacation.": "Jours fériés inclus, week-ends exclus. Les bugs, eux, ne prennent jamais de vacances.", "That's one bug every 1.2 days, for 4 years straight.": "Soit un bug tous les <span class=\"hl\" style=\"background:var(--ink);color:var(--lime)\">1,2 jour<\/span>, pendant 4 ans d'affilée.", "1,302 tickets is…": "1 302 tickets, c'est…", "printed on A4, end to end. Taller than the Eiffel Tower (330 m).": "imprimés en A4, bout à bout. Plus haut que la tour Eiffel (330 m).", "as trucks bumper to bumper. Half of the Nantes ring road.": "de camions pare-chocs contre pare-chocs. La moitié du périph' de Nantes.", "🐞 7,122": "🐞 7 122", "tiny legs. 1,187 bugs × 6 legs each.": "petites pattes. 1 187 bugs × 6 pattes chacun.", "📖 10,500": "📖 10 500", "words of ticket titles alone. Over half of The Little Prince.": "mots rien que dans les titres. Plus de la moitié du <i>Petit Prince<\/i>.", "👩‍💻 ~2.5": "👩‍💻 ~2,5", "dev-years of fixes, if each of the 1,168 PRs took half a day.": "années de dev en correctifs, si chacune des 1 168 PR a pris une demi-journée.", "🧾 1 in 5": "🧾 1 sur 5", "Dashdoc bugs since Dec 2022 came from you.": "des bugs Dashdoc depuis déc. 2022 viennent de toi.", "Bug-hunter ranking": "Classement des chasseurs de bugs", "Since you joined, Dashdoc filed ~5,750 bugs.": "Depuis ton arrivée, Dashdoc a ouvert ~5 750 bugs.", "How many came from you?": "Combien venaient de toi ?", "1 in 5": "1 sur 5", "of all Dashdoc bugs since Dec 2022 came from you.First: BUG-2250 (Dec 2022). Latest: BUG-7999, yesterday. 😄": "de tous les bugs Dashdoc depuis déc. 2022 viennent de toi.<br>Le premier : <b>BUG-2250<\/b> (déc. 2022). Le dernier : <b>BUG-7999<\/b>, hier. 😄", "Your #1 song of the last 4 years": "Ton titre n°1 de ces 4 dernières années", "\"Can't\"": "« Can't »", "On repeat in 268 ticket titles. A classic. Your top 5 words:": "En boucle dans <b>268 titres de tickets<\/b>. Un classique. Ton top 5 des mots :", "Your top genres = product areas": "Tes genres préférés = les zones du produit", "The product areas your tickets hit the most": "Les zones du produit que tes tickets ont le plus touchées", "Orders 138": "Commandes <em>138<\/em>", "Receivables 125": "Facturation <em>125<\/em>", "Prices 93": "Tarifs <em>93<\/em>", "Scheduling 83": "Planning <em>83<\/em>", "And 870 tickets carry the label Found by customer. You were the customers' voice in Linear.": "Et <b>870 tickets<\/b> portent le label <span class=\"pill\">Found by customer<\/span>. Tu étais la voix des clients dans Linear.", "Linear tickets you created, per year": "Tickets Linear créés, par année", "2025 was your record year: 389 tickets 🏟": "2025, ton année record : 389 tickets 🏟", "2022: only your first 2 weeks. 2026: up to today.": "2022 : seulement tes 2 premières semaines. 2026 : jusqu'à aujourd'hui.", "Record day: April 6, 2023, with 9 tickets in a single day. Pennylane, blank pages, empty invoices, truckers seeing invoices… a full album.": "Record sur une journée : <b>6 avril 2023<\/b>, avec <b>9 tickets<\/b> le même jour. Pennylane, pages blanches, factures vides, chauffeurs qui voient les factures… un album complet.", "When you create your tickets": "Quand tu crées tes tickets", "Wednesdays, 3 pm: bug time.": "Le mercredi à <span class=\"hl\">15 h<\/span> : l'heure du bug.", "3 pm": "15 h", "your peak hour": "ton heure de pointe", "Wed.": "Mer.", "your busiest day": "ton jour le plus chargé", "tickets after 8 pm 🌙": "tickets après 20 h 🌙", "tickets on a Saturday 👀": "tickets un samedi 👀", "Latest one: 12:41 am. Go to bed, Myriam 💤": "Le plus tardif : <span class=\"hl\">0 h 41<\/span>. Va te coucher, Myriam 💤", "Track 1": "Piste 1", "Myriam,the firefighter": "Myriam,<br>la pompière", "When Dashdoc catches fire, someone grabs the hose before the devs have opened Slack.": "Quand Dashdoc prend feu, quelqu'un attrape la lance avant même que les devs aient ouvert Slack.", "Your biggest fires 🧯": "Tes plus gros incendies 🧯", "The days the support inbox exploded": "Les jours où la boîte du support a explosé", "Feb 22, 2024 359 chats · 6.6× a normal dayIntercom itself went down. You put up a notice and called customers back one by one.": "<code>22 févr. 2024<\/code> <b>359 conversations<\/b> · 6,6× un jour normal<br><span class=\"small\" style=\"opacity:.75\">Intercom lui-même était en panne. Tu as mis un message et rappelé les clients un par un.<\/span>", "Nov 18, 2025 184 chats · 2.4×Cloudflare outage: Dashdoc down for everyone.": "<code>18 nov. 2025<\/code> <b>184 conversations<\/b> · 2,4×<br><span class=\"small\" style=\"opacity:.75\">Panne Cloudflare : Dashdoc down pour tout le monde.<\/span>", "May 14, 2025 178 chats · 3×Nobody could create partners anymore.": "<code>14 mai 2025<\/code> <b>178 conversations<\/b> · 3×<br><span class=\"small\" style=\"opacity:.75\">Plus personne ne pouvait créer de partenaires.<\/span>", "Jul 15, 2025 164 chats · 2.2×500 errors all over the activity screens.": "<code>15 juil. 2025<\/code> <b>164 conversations<\/b> · 2,2×<br><span class=\"small\" style=\"opacity:.75\">Des erreurs 500 partout sur les écrans d'activité.<\/span>", "Nov 13, 2024 159 chats · 3.3×Red alert morning. You fired the Intercom \"red alert\" macro before most people had coffee.": "<code>13 nov. 2024<\/code> <b>159 conversations<\/b> · 3,3×<br><span class=\"small\" style=\"opacity:.75\">Matinée red alert. Tu as dégainé la macro Intercom « red alert » avant que la plupart aient bu leur café.<\/span>", "Customer chats that day on Intercom, compared with a normal day.": "Conversations clients sur Intercom ce jour-là, comparées à un jour normal.", "Your firefighter record": "Ton palmarès de pompière", "Always first on the scene 🚒": "Toujours la première sur les lieux 🚒", "messages in #red-alert": "messages dans #red-alert", "urgent tickets created": "tickets urgents créés", "incidents on incident.io since mid-2025": "incidents sur incident.io depuis mi-2025", "from alert to \"Roll back ongoing\" (Nov 30, 2026)": "entre l'alerte et « Roll back ongoing » (30 nov. 2026)", "You were sampled by": "Tu as été samplée par", "Your tickets inspired 0 merged pull requests on GitHub.": "Tes tickets ont inspiré <b><span data-count=\"1168\">0<\/span> pull requests mergées<\/b> sur GitHub.", "lines of code added": "lignes de code ajoutées", "lines deleted": "lignes supprimées", "You basically wrote the bugfix roadmap.": "En gros, la roadmap des bugfix, c'est toi qui l'as écrite.", "Your top collaborators": "Tes meilleurs collaborateurs", "The devs who turned your tickets into fixes": "Les devs qui ont transformé tes tickets en correctifs", "Merged pull requests that mention one of your tickets.": "Pull requests mergées qui mentionnent un de tes tickets.", "Plus loicteixeira, GuillaumeVDN, AxelHaddad, Hazurl, manubb… 49 devs in total. A whole band. 🎸": "Plus <b>loicteixeira<\/b>, <b>GuillaumeVDN<\/b>, <b>AxelHaddad<\/b>, <b>Hazurl<\/b>, <b>manubb<\/b>… <b>49 devs<\/b> au total. Un vrai groupe de rock. 🎸", "The happy ending": "Le happy end", "of your tickets got fixed or done": "de tes tickets ont été corrigés ou traités", "tickets closed ✅": "tickets fermés ✅", "~6 days": "~6 jours", "median time to fix": "délai médian de correction", "fastest fixes (6 of them)": "correctifs les plus rapides (6 d'entre eux)", "\"Merge failed\"": "« Merge failed »", "shortest title, 12 characters": "le titre le plus court, 12 caractères", "Your top artists": "Tes artistes préférés", "The customers you fought for the most": "Les clients pour qui tu t'es le plus battue", "Tickets naming each customer.": "Tickets qui mentionnent chaque client.", "Special mention: your test account Myriam Carrier shows up in 24 tickets. Your most loyal customer. 😄": "Mention spéciale : ton compte de test <span class=\"pill\">Myriam Carrier<\/span> apparaît dans <b>24 tickets<\/b>. Ton client le plus fidèle. 😄", "Your top fans 💌": "Tes plus grands fans 💌", "The customers you talked to the most on Intercom": "Les clients avec qui tu as le plus échangé sur Intercom", "#1Marie-Jeanne Fournard · 59 chats": "<code>#1<\/code>Marie-Jeanne Fournard · <b>59 conversations<\/b>", "#2Christoph Mennicken · Vincent Logistics · 49 chats": "<code>#2<\/code>Christoph Mennicken · Vincent Logistics · <b>49 conversations<\/b>", "#3Fabien Gaide · 43 chats": "<code>#3<\/code>Fabien Gaide · <b>43 conversations<\/b>", "#4Ralph Achatz · Transports Achatz · 36 chats": "<code>#4<\/code>Ralph Achatz · Transports Achatz · <b>36 conversations<\/b>", "#5Jessica Durwael · 35 chats": "<code>#5<\/code>Jessica Durwael · <b>35 conversations<\/b>", "9,144 conversations closed by you since day one, rated 4.3/5 by customers. ⭐": "<b>9 144<\/b> conversations clôturées par toi depuis le premier jour, notées <b>4,3/5<\/b> par les clients. ⭐", "The customers' voice": "La voix des clients", "You also pushed customer ideas to Product.": "Tu as aussi porté les idées des clients jusqu'au Produit.", "customer feedbacks sent to Product (Harvestr)": "retours clients envoyés au Produit (Harvestr)", "Intercom chats handled by Support in your 4 years": "conversations Intercom traitées par le Support en 4 ans", "2025–2026: your AI era 🤖": "2025–2026 : ton ère IA 🤖", "You're the one who set up Fin, our AI support agent.": "C'est toi qui as mis en place <span class=\"hl\">Fin<\/span>, notre agent IA de support.", "conversations handled by Fin since Aug 2025": "conversations traitées par Fin depuis août 2025", "resolved without a human": "résolues sans humain", "Now: Fin vs Dash benchmarks, and your own AI sidekick channel #myriam-smart-trucky": "Aujourd'hui : des benchmarks <b>Fin vs Dash<\/b>, et ton propre canal d'acolyte IA <span class=\"pill\">#myriam-smart-trucky<\/span>", "\"Trucky, give me the log.\"": "« Trucky, donne-moi les logs. »", "Your 4 years in pictures 📸": "Tes 4 ans en photos 📸", "Seminar 2023": "Séminaire 2023", "All hands, 2023": "Toute l'équipe, 2023", "The whole crew": "La troupe au complet", "Christmas 2023 🎄": "Noël 2023 🎄", "Seminar June 2024": "Séminaire juin 2024", "Party mode": "Mode fête", "Beach crew": "La team plage", "Seminar 2025: your squad": "Séminaire 2025 : ta team", "Integration & Support": "Intégration &amp; Support", "The CS family": "La famille CS", "CS team days, January 2026 🍝": "Journées d'équipe CS, janvier 2026 🍝", "Pasta masterclass": "Masterclass pâtes", "Aperitivo time": "L'heure de l'aperitivo", "Myriam in pictures 📸": "Myriam en photos 📸", "Where's Myriam? 👀": "Où est Myriam ? 👀", "Sunny seminar ☀️": "Séminaire au soleil ☀️", "By the sea 🌊": "Au bord de la mer 🌊", "Where's Myriam? Round 2": "Où est Myriam ? Manche 2", "Hands up, CS! 🙌": "Les mains en l'air, la CS ! 🙌", "The CS stairway": "L'escalier de la CS", "Where's Myriam? Final round": "Où est Myriam ? Manche finale", "Pasta masters 🍝": "Les pros des pâtes 🍝", "Ciao, CS team!": "Ciao, la team CS !", "The whole Dashdoc family": "Toute la famille Dashdoc", "…and in costumes": "…et déguisée", "Your 4 years, in one card": "Tes 4 ans, en une carte", "Support N2 lead · Queen Mimy 👑": "Référente Support N2 · Queen Mimy 👑", "Top words": "Mots préférés", "Top artists": "Artistes préférés", "1,302tickets created": "<b style=\"color:var(--lime)\">1 302<\/b>tickets créés", "1,168PRs they inspired": "<b style=\"color:var(--pink)\">1 168<\/b>PR inspirées", "1 in 5Dashdoc bugs": "<b style=\"color:var(--cyan)\">1 sur 5<\/b>bugs Dashdoc", "16kcustomer chats answered by Fin, the AI bot she set up": "<b style=\"color:var(--yellow)\">16k<\/b>conversations clients traitées par Fin, le bot IA qu'elle a mis en place", "Happy Dashversary 🎉": "Joyeux Dashversaire 🎉", "Leave a word for Myriam": "Laisse un mot à Myriam", "Send 💙": "Envoyer 💙", "← Back to the summary card": "← Retour à la carte récap", "Happy 4th Dashversary 🎂": "Joyeux 4e Dashversaire 🎂", "That's a wrap,Myriam.": "C'est dans la boîte,<br>Myriam.", "Here's to the next 1,302 tickets. 💙": "Aux 1 302 prochains tickets. 💙", "↺ Replay": "↺ Revoir", "⬇ Download": "⬇ Télécharger", "Download saves the whole Wrapped, photos and messages included, as one file you can open anytime.": "Le téléchargement enregistre tout le Wrapped, photos et messages compris, dans un seul fichier à ouvrir quand tu veux.", "Click to pause · ‹ › or arrow keys to navigate": "Clique pour mettre en pause · ‹ › ou flèches du clavier pour naviguer", "And the star of the show 💙": "Et la star du show 💙", "All smiles 😊": "Tout sourire 😊", "Lunch with the Nantes crew 🍽️": "Déj avec la team Nantes 🍽️", "The people you got unblocked, every single day": "Les gens que tu as débloqués, tous les jours", "Your colleagues, from Nantes to Paris 🎄": "Tes collègues, de Nantes à Paris 🎄", "Everyone who owes you a coffee ☕": "Tous ceux qui te doivent un café ☕", "Your team: Support & CS": "Ton équipe : Support &amp; CS", "Your CS crew 🍝": "Ta team CS 🍝", "From the whole Dashdoc family: thank you, Myriam 💙": "De toute la famille Dashdoc : merci Myriam 💙", "Your Dashdoc family 💙": "Ta famille Dashdoc 💙", "Team Nantes, Christmas 2023": "Team Nantes, Noël 2023", "Team Paris, Christmas 2023": "Team Paris, Noël 2023", "Party mode, 2024": "Mode fête, 2024", "Beach crew, 2024": "La team plage, 2024", "Integration & Support, 2025": "Intégration &amp; Support, 2025", "The CS family, 2025": "La famille CS, 2025", "Pasta masterclass, January 2026": "Masterclass pâtes, janvier 2026", "Aperitivo time, January 2026": "L'heure de l'aperitivo, janvier 2026", "Dashdoc, 2025": "Dashdoc, 2025", "…and in costumes, 2025": "…et déguisée, 2025", "Top fans": "Plus grands fans", "Top devs": "Devs préférés", "Messages from your Dashdoc family 💌": "Les mots de ta famille Dashdoc 💌", "Your turn ✍️": "À toi ✍️", "Christmas 2025 🎄": "Noël 2025 🎄", "Cheers! Christmas 2025": "Santé ! Noël 2025", "Christmas party, 2025": "Soirée de Noël, 2025", "Track 2": "Piste 2", "Track 3": "Piste 3", "Track 4": "Piste 4", "Myriam& the devs": "Myriam<br>&amp; les devs", "Myriam& the customers": "Myriam<br>&amp; les clients", "Myriam& the family": "Myriam<br>&amp; la famille", "Every ticket needs someone to fix it. Here's the band that played your songs.": "Chaque ticket a besoin de quelqu'un pour le corriger. Voici le groupe qui a joué tes chansons.", "Behind every ticket, a carrier on the phone. These are your biggest fans.": "Derrière chaque ticket, un transporteur au téléphone. Voici tes plus grands fans.", "Enough numbers. Here are the people who got to work with you.": "Assez de chiffres. Voici les gens qui ont eu la chance de bosser avec toi.", "Intercom conversations with each customer.": "Conversations Intercom avec chaque client.", "Happy DashBirthday Myriam!": "Joyeux DashBirthday Myriam !"};
+const T = {
+  fr: { music: "Musique", play: "▶ Lecture", pause: "❚❚ Pause", paused: "❚❚ En pause", colleague: "Un·e collègue",
+    empty: "Pas encore de message. Sois le premier ou la première à lui souhaiter un joyeux Dashversaire !",
+    preparing: "Préparation…", done: "✓ Téléchargé", fail: "Échec, réessaie",
+    placeholder: "Merci pour les 1 302 tickets, Queen Mimy…", forYou: "Myriam, celui-ci est pour toi. 💙",
+    hey: (f) => `Salut ${f} ! Regarde les 4 ans de Myriam, puis signe sa carte à la fin.`,
+    title: "Le Dashdoc Wrapped de Myriam · 4 ans" },
+  en: { music: "Music", play: "▶ Play", pause: "❚❚ Pause", paused: "❚❚ Paused", colleague: "A colleague",
+    empty: "No messages yet. Be the first to say happy Dashversary!",
+    preparing: "Preparing…", done: "✓ Downloaded", fail: "Download failed, retry",
+    placeholder: "Thanks for the 1,302 tickets, Queen Mimy…", forYou: "Myriam, this one is for you. 💙",
+    hey: (f) => `Hey ${f}! Watch Myriam's 4 years, then sign her card at the end.`,
+    title: "Myriam's Dashdoc Wrapped · 4 years" },
+};
+let lang = localStorage.getItem("wrapped-lang") === "en" ? "en" : "fr";
+let meFirst = "", meIsMyriam = false;
+const t = (k, ...a) => { const v = T[lang][k]; return typeof v === "function" ? v(...a) : v; };
+const i18nNodes = [];
+(() => {
+  const skip = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CANVAS", "IMG"]);
+  const taken = new Set();
+  document.querySelectorAll("body *").forEach((el) => {
+    if (skip.has(el.tagName) || el.closest("#pause,#greet,#gb-list,#lang,#paused,svg")) return;
+    if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return;
+    for (let q = el.parentElement; q; q = q.parentElement) if (taken.has(q)) return;
+    taken.add(el);
+    const fr = FR[el.textContent.replace(/\s+/g, " ").trim()];
+    if (fr) i18nNodes.push({ el, en: el.innerHTML, fr });
+  });
+})();
+function renderGreet() {
+  const g = document.getElementById("greet");
+  g.textContent = meIsMyriam ? t("forYou") : meFirst ? t("hey", meFirst) : "";
+}
+function setLang(l, rerun) {
+  lang = l;
+  localStorage.setItem("wrapped-lang", l);
+  document.documentElement.lang = l;
+  document.title = t("title");
+  for (const n of i18nNodes) n.el.innerHTML = l === "fr" ? n.fr : n.en;
+  document.querySelectorAll("#lang button").forEach((b) => b.classList.toggle("on", b.dataset.l === l));
+  renderMusicBtn();
+  document.getElementById("gb-text").placeholder = t("placeholder");
+  document.getElementById("paused").textContent = t("paused");
+  document.getElementById("pause").textContent = sticky ? t("play") : t("pause");
+  renderGreet();
+  if (typeof renderNotes === "function" && rerun) renderNotes();
+  if (rerun) show(idx);
+}
+document.querySelectorAll("#lang button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setLang(b.dataset.l, true); }));
+let me = { name: "", email: "" };
+const hasShip = typeof ship !== "undefined";
+if (hasShip) ship.me().then((u) => {
+  me = u;
+  const first = (u.name || "").split(" ")[0];
+  const g = document.getElementById("greet");
+  meFirst = first; meIsMyriam = u.email === "myriam.roue@dashdoc.com";
+  renderGreet();
+}).catch(() => {});
+
+const notes = Object.assign({}, window.__SAVED_NOTES || {});
+function renderNotes() {
+  const list = document.getElementById("gb-list");
+  const keys = Object.keys(notes).sort().reverse();
+  list.innerHTML = keys.length
+    ? keys.map((k) => `<div class="note"><b>${esc(notes[k].name || t("colleague"))}</b>${esc(notes[k].text)}</div>`).join("")
+    : `<div class="small">${t("empty")}</div>`;
+}
+if (hasShip) {
+  ship.db.list("notes/").then((all) => { Object.assign(notes, all); renderNotes(); }).catch(renderNotes);
+  ship.db.watch((key, value) => {
+    if (!key.startsWith("notes/")) return;
+    if (value === null) delete notes[key]; else { notes[key] = value; if (slides[idx].contains(document.getElementById("gb-list"))) burst(); }
+    renderNotes();
+  });
+} else {
+  renderNotes();
+  document.getElementById("gb-form").style.display = "none";
+  document.querySelectorAll(".dl-btn").forEach((b) => b.style.display = "none");
+}
+const toDataUrl = (blob) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+async function downloadWrapped(btn) {
+  const label = btn.textContent;
+  btn.textContent = t("preparing"); btn.disabled = true;
+  try {
+    let html = await (await fetch(location.href.split("#")[0], { cache: "no-store" })).text();
+    const srcs = [...new Set(html.match(/photos\/[\w.-]+\.jpg/g) || [])];
+    for (const src of srcs) html = html.split(src).join(await toDataUrl(await (await fetch(src)).blob()));
+    const saved = {};
+    for (const [k, v] of Object.entries(notes)) saved[k] = { name: v.name, text: v.text };
+    html = html.replace('<script src="/ship.js"></scr' + 'ipt>',
+      "<script>window.__SAVED_NOTES = " + JSON.stringify(saved).replace(/</g, "\\u003c") + ";</scr" + "ipt>");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    a.download = "Myriam-Dashdoc-Wrapped.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    btn.textContent = t("done");
+  } catch (e) {
+    btn.textContent = t("fail");
+  }
+  btn.disabled = false;
+  setTimeout(() => btn.textContent = label, 4000);
+}
+document.querySelectorAll(".dl-btn").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); downloadWrapped(b); }));
+document.getElementById("gb-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const t = document.getElementById("gb-text");
+  const text = t.value.trim();
+  if (!text || !hasShip) return;
+  t.value = "";
+  ship.db.set("notes/" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), { name: me.name, email: me.email, text });
+  show(gbIndex());
+});
+
+setLang(lang, false);
+renderNotes();
+show(0);
+raf = requestAnimationFrame(tick);
+document.querySelectorAll(".polaroid").forEach((f) => f.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const on = !f.classList.contains("zoom");
+  f.parentNode.querySelectorAll(".polaroid").forEach((o) => o.classList.remove("zoom"));
+  if (on) { f.classList.add("zoom"); setSticky(true); }
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "birthdays",
+  "version": "0.1.0",
+  "description": "Celebrate Dashdoc colleagues: Spotify-Wrapped-style Dashversary story sites on Ship, built from their own Linear, GitHub, Slack, Intercom or Notion stats.",
+  "author": {
+    "name": "Dashdoc Product Team"
+  },
+  "repository": "https://github.com/dashdoc/claude-product-skills"
+}

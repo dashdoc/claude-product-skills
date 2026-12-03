@@ -20,6 +20,13 @@
       "category": "productivity",
       "source": "./plugins/community-discovery",
       "homepage": "https://github.com/dashdoc/claude-product-skills"
+    },
+    {
+      "name": "birthdays",
+      "description": "Dashversary Wrapped: a Spotify-Wrapped-style story site for a colleague's work anniversary, with their own stats, team photos, messages and music.",
+      "category": "productivity",
+      "source": "./plugins/birthdays",
+      "homepage": "https://github.com/dashdoc/claude-product-skills"
     }
   ]
 }
