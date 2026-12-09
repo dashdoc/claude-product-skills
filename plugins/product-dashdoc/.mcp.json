@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "product-dashdoc": {
+      "type": "http",
+      "url": "https://product.dashdoc.com/mcp"
+    }
+  }
+}
