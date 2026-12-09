@@ -27,6 +27,13 @@
       "category": "productivity",
       "source": "./plugins/birthdays",
       "homepage": "https://github.com/dashdoc/claude-product-skills"
+    },
+    {
+      "name": "product-dashdoc",
+      "description": "Run product.dashdoc.com from Claude: Harvestr opportunities, solutions and their demos (HTML mockups included), form cards, customer forms, invitations and answers, through its MCP server.",
+      "category": "productivity",
+      "source": "./plugins/product-dashdoc",
+      "homepage": "https://github.com/dashdoc/claude-product-skills"
     }
   ]
 }

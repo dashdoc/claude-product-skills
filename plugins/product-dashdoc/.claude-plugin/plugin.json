@@ -1,0 +1,9 @@
+{
+  "name": "product-dashdoc",
+  "version": "0.1.0",
+  "description": "Run product.dashdoc.com (Dashdoc Product, the opportunity solution tree on Harvestr) from Claude: opportunities, solutions and their demos, form cards, customer forms, invitations and answers, through its MCP server.",
+  "author": {
+    "name": "Dashdoc Product Team"
+  },
+  "repository": "https://github.com/dashdoc/claude-product-skills"
+}

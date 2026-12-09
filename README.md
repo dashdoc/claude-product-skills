@@ -1,12 +1,13 @@
 # claude-product-skills
 
-Claude Code marketplace for the Dashdoc product team. It holds three plugins:
+Claude Code marketplace for the Dashdoc product team. It holds four plugins:
 
 | Plugin | For | Folder |
 |--------|-----|--------|
 | `claude-product-skills` | Every PM and designer — shaping, releasing, roadmap, feature-review | [`plugins/product-skills`](plugins/product-skills) |
 | `community-discovery` | Whoever runs Community discovery interviews — target list to Harvestr insights | [`plugins/community-discovery`](plugins/community-discovery) |
 | `birthdays` | Anyone celebrating a colleague — Dashversary Wrapped story sites | [`plugins/birthdays`](plugins/birthdays) |
+| `product-dashdoc` | Anyone working on product.dashdoc.com — opportunities, solutions, demos, customer forms (MCP) | [`plugins/product-dashdoc`](plugins/product-dashdoc) |
 
 ## Install
 
@@ -23,6 +24,8 @@ For the Community discovery interview skills, also run `plugin install community
 
 For the Dashversary Wrapped skill, also run `plugin install birthdays` (see its [README](plugins/birthdays/README.md)).
 
+For product.dashdoc.com, also run `plugin install product-dashdoc`, then `/mcp` to sign in (see its [README](plugins/product-dashdoc/README.md)).
+
 Then start a new session — skills load at session start.
 
 ## Update
@@ -33,6 +36,7 @@ Skills don't update automatically. When new versions are pushed to this repo, ru
 plugin update claude-product-skills
 plugin update community-discovery
 plugin update birthdays
+plugin update product-dashdoc
 ```
 
 Then start a new session to load the updated skills.
