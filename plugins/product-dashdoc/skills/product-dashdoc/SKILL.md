@@ -1,6 +1,6 @@
 ---
 name: product-dashdoc
-description: Work on Dashdoc Product (product.dashdoc.com), the opportunity solution tree on top of Harvestr, through its MCP server. Read the tree of Harvestr opportunities; add or rework solutions; make their demos (images, GIFs, videos, or HTML/CSS/JS mockups with mock data); write form cards; build customer forms (blocks, lines, card placement, translations); make invitation links and read customers' answers. Use whenever someone says "product.dashdoc.com", "Dashdoc Product", "opportunity tree", "add a solution for [opportunity]", "make a demo / mockup / maquette of [solution]", "write the cards for [solution]", "make a form on [topic]", "invite [customer] to the form", "what did [customer] answer", "which lines rank first", or wants to change a Harvestr opportunity's state or place from the tree.
+description: Work on Dashdoc Product (product.dashdoc.com), the opportunity solution tree on top of Harvestr, through its MCP server. Read the tree of Harvestr opportunities; add or rework solutions; make their demos (images, GIFs, videos, or HTML/CSS/JS mockups with mock data); write form cards; build customer forms (blocks, lines, card placement, translations); make invitation links and read customers' answers. Use whenever someone says "product.dashdoc.com", "Dashdoc Product", "opportunity tree", "add a solution for [opportunity]", "make a demo / mockup / maquette of [solution]", "give the mockup a goal", "let customers try the mockup", "watch the tries / replays", "write the cards for [solution]", "make a form on [topic]", "invite [customer] to the form", "what did [customer] answer", "which lines rank first", or wants to change a Harvestr opportunity's state or place from the tree.
 ---
 
 # product-dashdoc: run product.dashdoc.com from Claude
@@ -50,6 +50,18 @@ An HTML mockup is the quickest way to show an idea: a realistic screen with fake
 5. To iterate, use `read_demo_files` to see the current files and `write_demo_files` to replace some and remove others. Untouched files stay. Never recreate a demo to change it.
 
 The page runs sandboxed: scripts work, but there are no cookies, no storage and no access to the app. For an image, GIF or video, send one file in `base64` with `kind: "image"` or `"video"`. Big videos are better uploaded from the solution page ("+ Add a demo"). Order demos with `reorder_demos`: the first one shows first in the tree.
+
+## Goals and customer tries
+
+An HTML mockup with a **goal** becomes a test: people press Start, and the try is recorded (replay), measured (clicks, scrolls, inputs, time) and marked as reaching the goal or not.
+
+- `set_demo_goal` sets the goal and optional **steps**. The goal is what customers read: write it in French as a situation and a problem ("Julie, à la réception, vous a appelé trois fois ce matin pour savoir où en est sa livraison. Faites en sorte qu'elle n'ait plus à vous appeler."), never the path to follow. Steps are milestones only the team sees, in the replay with the moment each was reached; tag each with the hypothesis it gives evidence on (`H2 · Ticked the SMS channel`).
+- In the mockup, call `demo.step(N)` where milestone N happens and `demo.goal()` on the outcome that solves the problem, from the page's own script (or `data-step="N"` / `data-goal` on a clicked element, when one click is the outcome). Several paths may reach the goal; leave credible wrong ones.
+- A customer's try opens the mockup with `?lang=fr|en|es|nl`: read it to show the mockup's own texts in their language. The goal and caption are translated like other form texts; steps are not.
+- Customers try it from the card of its solution in a form ("Try the mockup", on cards whose solution has a mockup with a goal). Their tries are tied to their invitation.
+- Results: the form's Answers tab shows each answer with the replay of the contact's tries beside it; `list_demo_runs` lists every try of a demo (runner, goal reached, actions, recording).
+
+For a mockup that tests an idea and its hypotheses (wireframe, scenarios, glossary terms, four languages, moderated and unmoderated), use the `idea-proto` skill of the community-discovery plugin: it builds the page and publishes it here.
 
 ## Common flows
 

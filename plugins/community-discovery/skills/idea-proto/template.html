@@ -110,6 +110,12 @@
   .hl::before{content:attr(data-h);position:absolute;top:-12px;left:-3px;background:#222;color:#fff;font:11px "Courier New",monospace;padding:0 6px;z-index:2}
   .qi{cursor:default}
   .qi.cur{background:#fff;border:2px solid #222}
+
+  /* Customer try on product.dashdoc.com: the app shows the goal; the page shows only the product and the journey */
+  body.customer .top, body.customer .notes{display:none}
+  body.customer .wrap{grid-template-columns:1fr;min-height:auto}
+  body.customer .journeybar, body.customer .stage-label{display:none}   /* "where the idea lives" would give it away */
+  body.customer{padding-bottom:0}
 </style>
 </head>
 <body>
@@ -188,6 +194,16 @@ const Q = [
 /* >>> IDEA-SPECIFIC: STATE (view + whatever the screens need) <<< */
 const st = {lang:"en", intro:true, panel:true, hl:null, view:"list", id:"i1", variant:0, done:null};
 
+/* >>> IDEA-SPECIFIC: CUSTOMER TRY on product.dashdoc.com (unmoderated, recorded). The goal is set in the app (set_demo_goal):
+   a situation and a problem, never the path. MILESTONES are what the team wants to see people do, in order; customers never
+   see them. Each starts with the hypothesis it gives evidence on. Call mark(n) where milestone n happens, reach() on the
+   outcome that solves the problem (not on one given button: several paths may reach it). <<< */
+const MILESTONES = [
+  "H1 · Opened the item from the list",
+  "H1 · Used the new element",
+  "H2 · Did the main action"
+];
+
 /* >>> IDEA-SPECIFIC: where the journey strip is. Return {step:index, tp:key of UI.tp or ""}. <<< */
 function journeyAt(){ return st.view==="done" ? {step:2,tp:""} : {step:1,tp:st.view}; }
 
@@ -214,8 +230,8 @@ function renderScreen(){ const u=UI[st.lang]; return st.view==="list"?screenList
 /* >>> IDEA-SPECIFIC: click rules on the screen. Return true when handled. Unbuilt existing screens only toast. <<< */
 function onAct(a,t){
   if(a==="back"){st.view="list";return true}
-  if(a==="main"){st.done="…";st.view="done";return true}
-  if(t.dataset.open){st.id=t.dataset.open;st.view="detail";return true}
+  if(a==="main"){st.done="…";st.view="done";mark(3);reach();return true}
+  if(t.dataset.open){st.id=t.dataset.open;st.view="detail";mark(1);return true}
   return false;
 }
 
@@ -223,6 +239,15 @@ function onAct(a,t){
    FIXED ENGINE: header, languages, intro, staff panel (all questions listed, own scroll), bottom journey, hypothesis highlight.
    ===================================================================================================== */
 const $=s=>document.querySelector(s);
+
+/* Customer mode: product.dashdoc.com opens a customer's try with ?lang=fr|en|es|nl. No banner, no staff panel, no intro
+   (it would give the idea away): the app shows the goal above the page. Staff and facilitators open the page without ?lang=. */
+const params=new URLSearchParams(location.search);
+const CUSTOMER=params.has("lang");
+if(CUSTOMER){ const l=params.get("lang"); if(UI[l]) st.lang=l; st.intro=false; st.panel=false; }
+const runner=()=>globalThis.demo;                       // set by product.dashdoc.com while a try runs; absent elsewhere
+function mark(n){ runner()?.step(n); }                  // milestone n of MILESTONES (1-based) reached
+function reach(){ runner()?.goal(); }                   // the problem is solved: the try ends
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2000)};
 
 function renderIntro(){
@@ -247,6 +272,7 @@ function renderPanel(){
 function render(){
   const u=UI[st.lang];
   $("#t-title").textContent=u.title; $("#t-sub").textContent=u.sub; document.title=u.title; document.documentElement.lang=st.lang;
+  document.body.classList.toggle("customer",CUSTOMER);
   $("#lang").innerHTML=LANGS.map(l=>`<button data-l="${l}" class="${l===st.lang?"on":""}">${l.toUpperCase()}</button>`).join("");
   $("#intro").hidden=!st.intro; $("#proto").hidden=st.intro;
   $("#wrap").classList.toggle("nopanel",!st.panel); $("#ptoggle").classList.toggle("on",st.panel);

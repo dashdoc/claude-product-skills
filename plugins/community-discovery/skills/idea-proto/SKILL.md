@@ -1,6 +1,6 @@
 ---
 name: idea-proto
-description: Turn a Community idea frame (FigJam, hypotheses H1–H8, rules, open questions) into ONE clickable HTML wireframe prototype to test with users — fixed layout (title, EN/FR/ES/NL switch, hideable staff panel with all questions, user-journey bar at the bottom), wireframe screens with test controls and hypothesis highlighting, official glossary terms, realistic fictional data per market. Use when the PM says "prototype this idea", "illustrate the idea", "idea-proto", "build a prototype for the idea frame", "wireframe for the interview", or after idea-frame when the idea needs to be shown to users. Shows the plan first; writes only local files; never writes to Figma, Notion or Harvestr.
+description: Turn a Community idea frame (FigJam, hypotheses H1–H8, rules, open questions) into ONE clickable HTML wireframe prototype to test with users — fixed layout (title, EN/FR/ES/NL switch, hideable staff panel with all questions, user-journey bar at the bottom), wireframe screens with test controls and hypothesis highlighting, official glossary terms, realistic fictional data per market. The same page runs two ways: in a moderated interview (staff panel, "Show on screen") and as an unmoderated, recorded customer try on product.dashdoc.com (goal set as a problem, milestones tagged with hypotheses, replay of every try next to the customer's answer). Use when the PM says "prototype this idea", "illustrate the idea", "idea-proto", "build a prototype for the idea frame", "wireframe for the interview", "let customers try the idea", "put the prototype on product.dashdoc.com", or after idea-frame when the idea needs to be shown to users. Shows the plan first; writes local files, and to product.dashdoc.com only after the PM's go; never writes to Figma, Notion or Harvestr.
 ---
 
 # idea-proto — From an idea frame to a prototype to test with users
@@ -8,6 +8,18 @@ description: Turn a Community idea frame (FigJam, hypotheses H1–H8, rules, ope
 Starting point: `template.html` next to this file. **The layout and the engine never change per idea.** Only the marked `>>> IDEA-SPECIFIC <<<` blocks are filled in.
 
 Goal of a prototype: test the **idea and its hypotheses**, not the interface. A comment about the position or colour of a button has no value. Everything below serves that.
+
+Two ways to run the same page, decided in the plan:
+
+| | Moderated interview | Customer try on product.dashdoc.com |
+|---|---|---|
+| Who drives | The facilitator, live | The customer alone, from their form link |
+| What they read first | The intro card | The goal: a situation and a problem (set in the app) |
+| Staff panel, banner, intro | Shown (hide the panel before they look) | Hidden: the page sees `?lang=` |
+| Evidence | The facilitator's notes | Recording, replay, clicks, inputs, time, goal reached, milestones (each tagged with its hypothesis) |
+| Scale | A few calls | Every customer the form is sent to |
+
+They complement each other: moderated to hear *why*, unmoderated to see *what people do* without help, at scale.
 
 ## Step 1 — Read the idea
 
@@ -17,7 +29,7 @@ Goal of a prototype: test the **idea and its hypotheses**, not the interface. A 
 
 ## Step 2 — Plan, then confirm (always)
 
-Show the PM, in one short table: the screens (max 3 to 4), the test controls, which hypothesis each element carries, the questions (one or two per hypothesis), the 2 to 3 scenarios to play with (rich / forgotten / thin data), and the list of **new terms under test**. Wait for the go. Nothing is written before it.
+Show the PM, in one short table: the screens (max 3 to 4), the test controls, which hypothesis each element carries, the questions (one or two per hypothesis), the 2 to 3 scenarios to play with (rich / forgotten / thin data), and the list of **new terms under test**. For a customer try, add: the **goal** (in French, a situation and a problem), the **milestones** with their hypothesis tag, what counts as reaching the goal, and which form and line the card goes under. Wait for the go. Nothing is written before it.
 
 ## Step 3 — Terminology (existing terms = official; new terms = tested)
 
@@ -59,16 +71,37 @@ Copy `template.html` to a local `prototypes/<area>-<slug>.html` (any folder the 
 - Staff chrome (button labels, tags) stays in English.
 - **No notes in the page.** A textarea is lost on refresh and a notes feature adds confusion. The facilitator takes notes in their own tool (the Notion interview page).
 
+### Customer try (only if the plan has one)
+- Fill `MILESTONES`: what the team wants to see people do, in order, each starting with its tag (`H2 · Ticked the SMS channel`). Customers never see them; the team reads them in the replay, with the moment each was reached.
+- Call `mark(n)` where milestone n happens and `reach()` on the **outcome** that solves the problem, wherever it happens. Several paths may reach it; a wrong path simply does not. Do not put `reach()` on the one obvious button.
+- Leave room to go wrong: credible alternatives (call the driver, open documents) that toast or lead nowhere. What people try first is evidence too.
+- Inputs are welcome (typing a name, a phone number): they are counted, and masked in the recording.
+- Test controls stay staff-only: in customer mode, fix them to the variant under test.
+
 ## Step 5 — Verify
 
 ```bash
-node <skill folder>/check.js <prototype>.html
+node <skill folder>/check.js <prototype>.html            # staff page: every language, intro, every "Show on screen" state
+node <skill folder>/check.js <prototype>.html "?lang=nl"  # customer try, as product.dashdoc.com opens it
 ```
-Renders all languages, the intro and every "Show on screen" state headlessly; flags `undefined`, `NaN` and missing translations. It is **not** a visual check: say honestly that the page has not been seen in a browser unless it has (the Browser pane cannot drive local files and a local web server may be refused; do not work around it). Ask the PM to open it and check: fixed journey bar, panel scroll, highlight, hide/show.
+Renders all languages, the intro and every "Show on screen" state headlessly; flags `undefined`, `NaN`, missing translations, milestones without a hypothesis tag, a `mark(n)` with no milestone and a page with no `reach()`. It is **not** a visual check: say honestly that the page has not been seen in a browser unless it has (the Browser pane cannot drive local files and a local web server may be refused; do not work around it). Ask the PM to open it and check: fixed journey bar, panel scroll, highlight, hide/show.
 
-## Step 6 — Hand-off
+## Step 6 — Publish on product.dashdoc.com (after the PM's go)
 
-- Tell the PM what exists, what was not verified, which terms come from locale files rather than the glossary, and which FR/ES/NL wording of new terms is draft.
+Needs the `product-dashdoc` plugin (its MCP server; `/mcp` to sign in). Read its skill first: rules on Harvestr writes and invitations apply.
+
+1. `list_trees`, `get_tree`: find the solution the idea answers (or `create_solution`, English name and summary, linked to its opportunities).
+2. `create_demo` with `kind: "html"`, the prototype as `index.html` (`{ path, text }`), an English caption. The returned `url` is public by unguessable id: it is also the link to open in a moderated call (no local file, no server to run).
+3. `set_demo_goal`: the **goal in French**, as a situation and a problem in the customer's words ("Julie, à la réception, vous a appelé trois fois ce matin pour savoir où en est sa livraison. Faites en sorte qu'elle n'ait plus à vous appeler."), never the path ("Cliquez sur Partager"). The **steps** are `MILESTONES`, same order. Translate the goal with `save_translation` (or `translate_missing`); steps are never translated.
+4. A card for the solution (`create_card`, French), placed under the form line it answers (`place_card_on_line`): customers who rank that line first get "Try the mockup" on the card.
+5. Check it as a customer: "Preview as a customer" on the form page, in each language. Iterate with `write_demo_files`, never recreate the demo.
+6. Invitations only with the PM's explicit go (`create_invitation` makes the link, sends nothing).
+
+Reading results: the form's **Answers** tab shows each contact's answer with the replay of their tries beside it (goal reached or not, milestones with their time). `list_demo_runs` gives every try of a demo; summarise per hypothesis: how many reached each of its milestones, and how many reached the goal.
+
+## Step 7 — Hand-off
+
+- Tell the PM what exists, what was not verified, which terms come from locale files rather than the glossary, and which FR/ES/NL wording of new terms is draft. For a customer try: the solution and form links on product.dashdoc.com, the goal and milestones as set, and the test invitation if one was made.
 - One line in the weekly file work log (rewrite in place, never append).
 - Nothing committed. Offer, never do on its own: the prototype link and questions on the Notion interview page (`itw-page-prep`, confirmed first), a `/sync-product-skills` run when this skill changes.
 
@@ -83,3 +116,6 @@ Renders all languages, the intro and every "Show on screen" state headlessly; fl
 - An invented hypothesis number (H9).
 - A notes textarea that loses everything on refresh.
 - Links and survey in the top banner, visible to the interviewee.
+- A customer-try goal that gives the path ("Share the tracking with Julie by SMS, valid until delivery"): it tests reading, not the idea.
+- `reach()` on one button whatever was filled in: a wrong try then counts as a success.
+- A polished, coloured mockup for a customer try: product.dashdoc.com's generic demo look (violet accent) is for team demos; an idea test stays a wireframe.
