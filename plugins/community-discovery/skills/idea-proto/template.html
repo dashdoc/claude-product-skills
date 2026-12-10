@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Prototype</title>
+<style>
+  /* Wireframe on purpose: grayscale, same box for every control. Position and colour are NOT being tested.
+     Cream + monospace = prototype mechanics (facilitator, hypotheses, test controls). White + grey = the product. */
+  :root{ --ink:#222; --mut:#777; --line:#999; --soft:#eee; --paper:#fffdf0; --paperline:#d9d2a8; }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#e4e4e4}
+  [hidden]{display:none!important}
+  .mono{font-family:"Courier New",monospace}
+
+  /* Top banner */
+  .top{background:#222;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .top h1{margin:0;font-size:17px}
+  .top p{margin:3px 0 0;color:#bbb;font-size:13px}
+  .top .right{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .top a{color:#fff;font-size:12.5px;text-decoration:underline}
+  .lang{display:inline-flex;border:1px solid #888}
+  .lang button{background:transparent;color:#ddd;border:0;border-right:1px solid #888;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+  .lang button:last-child{border-right:0}
+  .lang button.on{background:#fff;color:#222;font-weight:700}
+
+  /* Intro (shown before the prototype) */
+  .intro{max-width:760px;margin:36px auto;padding:0 20px}
+  .card{background:var(--paper);border:1px solid var(--paperline);border-left:6px double var(--paperline);padding:22px 26px}
+  .badge{display:inline-block;background:#222;color:#fff;font:11px "Courier New",monospace;padding:2px 8px;letter-spacing:.06em;margin-bottom:10px}
+  .card h2{font:700 12px "Courier New",monospace;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 6px;border-bottom:1px solid var(--paperline);padding-bottom:3px}
+  .card p{margin:0 0 8px;font:13.5px/1.55 "Courier New",monospace}
+  .card .readfirst{background:#fff;border:1.5px dashed #222;padding:10px 12px;margin-top:16px}
+  .go{margin-top:18px}
+
+  /* Journey strip (above the prototype, moves with the clicks) */
+  .journeybar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:3px double var(--paperline);padding:8px 24px;font:12.5px "Courier New",monospace}
+  body{padding-bottom:120px}
+  .journeybar .jt{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:11px;margin-bottom:6px}
+  .steps{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+  .step{border:1px solid var(--line);background:#fff;padding:3px 8px}
+  .step.here{background:#222;color:#fff;border-color:#222;font-weight:700}
+  .step .tp{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .step .tp span{border:1px solid #888;padding:0 5px;font-size:11px;font-weight:400;background:#fff;color:#222}
+  .step .tp span.cur{background:#fff;color:#222;outline:2px solid #fff;font-weight:700;border-color:#fff;box-shadow:0 0 0 2px #222}
+  .arrow{padding-top:3px}
+
+  .wrap{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - 120px)}
+  .wrap.nopanel{grid-template-columns:1fr}
+  .wrap.nopanel .notes{display:none}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}}
+  .ptoggle{background:transparent;color:#fff;border:1px solid #888;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+  .ptoggle.on{background:#fff;color:#222;font-weight:700}
+  .stafflinks{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 8px}
+  .stafflinks a{color:#222;text-decoration:underline;font-size:12.5px;cursor:pointer}
+
+  /* LEFT: facilitator survey (not the product) */
+  .notes{background:var(--paper);border-right:3px double var(--paperline);padding:12px 14px;font:12px/1.4 "Courier New",monospace;position:sticky;top:0;align-self:start;height:calc(100vh - 95px);overflow-y:auto;overscroll-behavior:contain}
+  .qi{background:#fff;border:1px dashed #222;padding:6px 8px;margin-bottom:6px}
+  .qi .qh{font-size:11px;color:var(--mut);margin-top:2px}
+  .qi .qt{font-weight:700;font-size:12.5px;margin-top:3px}
+  .qi .nbtn{font-size:11px;padding:1px 7px;margin:4px 0 0}
+  .notes .prog{font-size:11px;color:var(--mut);margin:4px 0 8px}
+  .hypbox{background:#fff;border:1.5px dashed #222;padding:8px 10px;margin-bottom:10px}
+  .hypbox .tagh{display:inline-block;background:#222;color:#fff;font-size:11px;padding:0 6px;margin-right:6px}
+  .qtext{font-weight:700;font-size:14px;margin:10px 0}
+  .nbtn{font:inherit;border:1px solid #222;background:#fff;padding:3px 10px;cursor:pointer;margin:6px 6px 0 0}
+  .nbtn:hover{background:var(--soft)}
+  .nbtn.dark{background:#222;color:#fff}
+
+  /* RIGHT: the screen under test (the product, drawn as a wireframe) */
+  .stage{padding:22px;display:flex;flex-direction:column;align-items:center}
+  .stage-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;align-self:flex-start}
+  .screen{width:100%;max-width:820px;background:#fff;border:2px solid #333;border-radius:6px;overflow:hidden}
+  .bar{background:var(--soft);border-bottom:2px solid #333;padding:8px 14px;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut)}
+  .dot{width:9px;height:9px;border:1.5px solid #666;border-radius:50%}
+  .app{display:grid;grid-template-columns:150px 1fr;min-height:560px}
+  .nav{border-right:1.5px solid var(--line);padding:12px;background:#fafafa;font-size:13px}
+  .nav div{padding:5px 8px;margin-bottom:3px;color:#555}
+  .nav div.cur{border:1.5px solid #333;font-weight:700;color:#222}
+  .main{padding:16px 18px}
+  h3{margin:0 0 4px;font-size:16px}
+  .sub{color:var(--mut);font-size:12.5px;margin-bottom:12px}
+  .box{border:1.5px solid #555;border-radius:4px;padding:10px 12px;margin-bottom:10px;background:#fff}
+  .box.dim{border-style:dashed;border-color:var(--line);color:#555}
+  .btn{display:inline-block;border:1.5px solid #333;border-radius:4px;background:#fff;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+  .btn:hover{background:var(--soft)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-weight:700;border-bottom:2px solid #333;padding:6px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#444}
+  td{padding:8px;border-bottom:1px solid #ccc;vertical-align:middle}
+  tr.row:hover td{background:#f6f6f6}
+  .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+  .head h4{margin:0;font-size:14px}
+  .hint{color:var(--mut);font-size:12px}
+  .crumb{font-size:12.5px;margin-bottom:10px}
+  .crumb a{text-decoration:underline;cursor:pointer}
+  a.lnk{text-decoration:underline;cursor:pointer}
+
+  /* Test control inside the screen: cream + dashed + mono, tied to a hypothesis */
+  .tc{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1.5px dashed #222;padding:3px 8px;font:11.5px "Courier New",monospace}
+  .tc .tagh{background:#222;color:#fff;padding:0 5px}
+  .tc button{font:inherit;border:1px solid #222;background:#fff;padding:1px 7px;cursor:pointer}
+  .tc button.on{background:#222;color:#fff}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+  .toast{bottom:130px}
+  .toast.show{opacity:1}
+
+  /* Hypothesis highlight: staff only, applied to [data-h] elements of the screen while the staff panel is open */
+  .hl{outline:3px dashed #222;outline-offset:3px;position:relative}
+  .hl::before{content:attr(data-h);position:absolute;top:-12px;left:-3px;background:#222;color:#fff;font:11px "Courier New",monospace;padding:0 6px;z-index:2}
+  .qi{cursor:default}
+  .qi.cur{background:#fff;border:2px solid #222}
+
+  /* Customer try on product.dashdoc.com: the app shows the goal; the page shows only the product and the journey */
+  body.customer .top, body.customer .notes{display:none}
+  body.customer .wrap{grid-template-columns:1fr;min-height:auto}
+  body.customer .journeybar, body.customer .stage-label{display:none}   /* "where the idea lives" would give it away */
+  body.customer{padding-bottom:0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div><h1 id="t-title"></h1><p id="t-sub"></p></div>
+  <div class="right">
+    <div class="lang" id="lang"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="es">ES</button><button data-l="nl">NL</button></div>
+    <button class="ptoggle on" id="ptoggle" data-act="panel">Staff panel</button>
+  </div>
+</header>
+
+<div class="wrap" id="wrap">
+  <aside class="notes" id="notes"></aside>
+  <main class="stage">
+    <section class="intro" id="intro" hidden></section>
+    <section id="proto" hidden style="width:100%;display:flex;flex-direction:column;align-items:center">
+      <div class="stage-label" id="stage-label"></div>
+      <div class="screen">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; app</div>
+        <div class="app"><div class="nav" id="nav"></div><div class="main" id="view"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="journeybar" id="journey"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================================================
+   PROTOTYPE TEMPLATE (skill idea-proto). Layout and engine are FIXED: do not change them per idea.
+   Fill only the blocks marked  >>> IDEA-SPECIFIC <<<  (META, UI, DATA, Q, journeyAt, screens, click rules).
+   ===================================================================================================== */
+
+/* >>> IDEA-SPECIFIC: META <<< */
+const META = {
+  figjam:"https://www.figma.com/board/FILE_KEY/?node-id=NODE-ID",       // the idea frame
+  harvestr:"https://app.harvestr.io/components/0/list/DISCOVERY_ID"      // the parent discovery
+};
+
+/* >>> IDEA-SPECIFIC: UI text, one entry per language (EN FR ES NL). Existing concepts use the OFFICIAL glossary term;
+   only the genuinely new terms go to newTerms (they are what the test is about). <<< */
+const UI = {
+  en:{
+    title:"Idea name: wireframe prototype", sub:"Community team · to test with <user type>",
+    ctxH:"Context", ctx:"Two or three sentences on the situation the user lives in, in their words.",
+    ideaH:"The idea we test", idea:"One short paragraph: what the product shows or does, and what it deliberately does not.",
+    readH:"Read this first", read:"This is a wireframe, not the final screen. Names, figures and messages are made up to look real. Position, colour and wording of the buttons are not what we are testing. Tell us what you would do and what you understand.",
+    start:"Start the prototype →", stage:"The screen under test",
+    jTitle:"Where we are in the journey",
+    steps:["Step 1","Step 2 (where the idea lives)","Step 3","Step 4","Step 5"],
+    tp:{list:"A · from the list", detail:"B · inside one item"},          // touchpoints of the step where the idea lives
+    nav:["Dashboard","Orders","Scheduler","Partners","Invoicing"],         // official navigation labels of the market
+    list:"List", open:"Open", back:"← Back to the list", detailH:r=>`Item ${r}`, act:"Do the main action",
+    done:p=>`Done for ${p}. The existing flow takes over (outside this test).`, toastExisting:"Opens an existing screen",
+    newTermsH:"New terms under test", newTerms:["New term 1","New term 2"]
+  }
+  /* fr:{...}, es:{...}, nl:{...}  same keys. Questions are translated; hypotheses stay in English. */
+};
+const LANGS = Object.keys(UI);
+
+/* >>> IDEA-SPECIFIC: DATA. Realistic but fictional, per market (names, places, goods, messages in the local language). <<< */
+const DATA = {
+  en:[{id:"i1",ref:"#24-0001",title:"Realistic row 1"},{id:"i2",ref:"#24-0002",title:"Realistic row 2"}]
+};
+
+/* >>> IDEA-SPECIFIC: SURVEY. h = H-number from the FigJam frame, or "Rule" / "Open" from it, or "Detail" for a question on the
+   prototype only. NEVER invent a numbered hypothesis. go = what "Show on screen" sets in the state; go.hl = the data-h tag to highlight. <<< */
+const Q = [
+  {h:"H1", hyp:"Hypothesis wording, English, as in the FigJam frame.", go:{view:"detail",id:"i1",hl:"H1"},
+   q:{en:"The question, short, in the interviewee's language."}},
+  {h:"Detail", hyp:"", go:{view:"list",hl:"Detail"}, q:{en:"A question about the prototype itself."}},
+  {h:"H8", hyp:"A hypothesis with no screen (asked as a story).", go:null, q:{en:"Tell me about the last time…"}}
+];
+
+/* >>> IDEA-SPECIFIC: STATE (view + whatever the screens need) <<< */
+const st = {lang:"en", intro:true, panel:true, hl:null, view:"list", id:"i1", variant:0, done:null};
+
+/* >>> IDEA-SPECIFIC: CUSTOMER TRY on product.dashdoc.com (unmoderated, recorded). The goal is set in the app (set_demo_goal):
+   a situation and a problem, never the path. MILESTONES are what the team wants to see people do, in order; customers never
+   see them. Each starts with the hypothesis it gives evidence on. Call mark(n) where milestone n happens, reach() on the
+   outcome that solves the problem (not on one given button: several paths may reach it). <<< */
+const MILESTONES = [
+  "H1 · Opened the item from the list",
+  "H1 · Used the new element",
+  "H2 · Did the main action"
+];
+
+/* >>> IDEA-SPECIFIC: where the journey strip is. Return {step:index, tp:key of UI.tp or ""}. <<< */
+function journeyAt(){ return st.view==="done" ? {step:2,tp:""} : {step:1,tp:st.view}; }
+
+/* >>> IDEA-SPECIFIC: SCREENS. Wireframe rules: grayscale, same box for every control, h3 title + .sub line, .box / .btn / table.
+   Every element that carries a hypothesis gets data-h="H1" (staff highlight). Test controls use tc(). <<< */
+function tc(tag,label,opts,cur,attr){            // staff-only test control, tied to a hypothesis, drawn cream + dashed + mono
+  return `<span class="tc" data-h="${tag}"><span class="tagh">${tag}</span>${label} ${opts.map(([v,t])=>`<button ${attr}="${v}" class="${String(cur)===String(v)?"on":""}">${t}</button>`).join("")}</span>`;
+}
+function screenList(u){
+  const rows=DATA[st.lang]||DATA.en;
+  return `<h3>${u.list}</h3><div class="sub">…</div>
+  <table><tr><th>Ref</th><th>Title</th><th></th></tr>${rows.map(r=>`<tr class="row"><td>${r.ref}</td><td>${r.title}</td><td><button class="btn" data-open="${r.id}">${u.open}</button></td></tr>`).join("")}</table>`;
+}
+function screenDetail(u){
+  const r=(DATA[st.lang]||DATA.en).find(x=>x.id===st.id);
+  return `<div class="crumb"><a class="lnk" data-act="back">${u.back}</a></div>
+  <h3>${u.detailH(r.ref)}</h3><div class="sub">${r.title}</div>
+  <div class="box" data-h="H1">The new element under test goes here, as a plain wireframe box.</div>
+  <button class="btn" data-act="main">${u.act}</button>`;
+}
+function screenDone(u){ return `<div class="crumb"><a class="lnk" data-act="back">${u.back}</a></div><div class="box">${u.done(st.done)}</div>`; }
+function renderScreen(){ const u=UI[st.lang]; return st.view==="list"?screenList(u):st.view==="detail"?screenDetail(u):screenDone(u); }
+
+/* >>> IDEA-SPECIFIC: click rules on the screen. Return true when handled. Unbuilt existing screens only toast. <<< */
+function onAct(a,t){
+  if(a==="back"){st.view="list";return true}
+  if(a==="main"){st.done="…";st.view="done";mark(3);reach();return true}
+  if(t.dataset.open){st.id=t.dataset.open;st.view="detail";mark(1);return true}
+  return false;
+}
+
+/* =====================================================================================================
+   FIXED ENGINE: header, languages, intro, staff panel (all questions listed, own scroll), bottom journey, hypothesis highlight.
+   ===================================================================================================== */
+const $=s=>document.querySelector(s);
+
+/* Customer mode: product.dashdoc.com opens a customer's try with ?lang=fr|en|es|nl. No banner, no staff panel, no intro
+   (it would give the idea away): the app shows the goal above the page. Staff and facilitators open the page without ?lang=. */
+const params=new URLSearchParams(location.search);
+const CUSTOMER=params.has("lang");
+if(CUSTOMER){ const l=params.get("lang"); if(UI[l]) st.lang=l; st.intro=false; st.panel=false; }
+const runner=()=>globalThis.demo;                       // set by product.dashdoc.com while a try runs; absent elsewhere
+function mark(n){ runner()?.step(n); }                  // milestone n of MILESTONES (1-based) reached
+function reach(){ runner()?.goal(); }                   // the problem is solved: the try ends
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2000)};
+
+function renderIntro(){
+  const u=UI[st.lang];
+  $("#intro").innerHTML=`<div class="card"><span class="badge">PROTOTYPE · INTRODUCTION</span>
+    <h2>${u.ctxH}</h2><p>${u.ctx}</p><h2>${u.ideaH}</h2><p>${u.idea}</p>
+    <div class="readfirst"><h2 style="margin-top:0;border:0">${u.readH}</h2><p>${u.read}</p></div>
+    <button class="nbtn dark go" data-act="start">${u.start}</button></div>`;
+}
+function renderJourney(){
+  const u=UI[st.lang], j=st.intro?{step:1,tp:""}:journeyAt();
+  $("#journey").innerHTML=`<div class="jt">${u.jTitle}</div><div class="steps">`+u.steps.map((s,i)=>
+    `<span class="step ${i===j.step?"here":""}">${i+1} ${s}${i===1?`<div class="tp">${Object.entries(u.tp).map(([k,t])=>`<span class="${j.tp===k?"cur":""}">${t}</span>`).join("")}</div>`:""}</span>${i<u.steps.length-1?'<span class="arrow">→</span>':""}`).join("")+`</div>`;
+}
+function renderPanel(){
+  const u=UI[st.lang];
+  const links=`<div class="stafflinks"><a href="${META.figjam}" target="_blank" rel="noopener">FigJam: idea frame ↗</a><a href="${META.harvestr}" target="_blank" rel="noopener">Harvestr: discovery ↗</a>${st.intro?"":`<a data-act="intro">Intro</a>`}</div>`;
+  const terms=`<details style="margin-top:12px"><summary>${u.newTermsH}</summary><ul style="margin:6px 0 0;padding-left:18px">${u.newTerms.map(t=>`<li>${t}</li>`).join("")}</ul></details>`;
+  const list=Q.map((q,i)=>`<div class="qi ${st.hl&&q.go&&q.go.hl===st.hl?"cur":""}"><span class="tagh">${q.h}</span><div class="qt">${q.q[st.lang]||q.q.en}</div>${q.hyp?`<div class="qh">${q.hyp}</div>`:""}${q.go?`<button class="nbtn" data-act="show" data-q="${i}">Show on screen</button>`:""}</div>`).join("");
+  $("#notes").innerHTML=`<span class="badge">STAFF ONLY · NOT THE PRODUCT</span>${links}${list}<p style="font-size:11px;color:var(--mut);margin:6px 0 0">Questions follow the language switch; hypotheses stay in English. Hide this panel before the interviewee looks at the screen.</p>${terms}`;
+}
+function render(){
+  const u=UI[st.lang];
+  $("#t-title").textContent=u.title; $("#t-sub").textContent=u.sub; document.title=u.title; document.documentElement.lang=st.lang;
+  document.body.classList.toggle("customer",CUSTOMER);
+  $("#lang").innerHTML=LANGS.map(l=>`<button data-l="${l}" class="${l===st.lang?"on":""}">${l.toUpperCase()}</button>`).join("");
+  $("#intro").hidden=!st.intro; $("#proto").hidden=st.intro;
+  $("#wrap").classList.toggle("nopanel",!st.panel); $("#ptoggle").classList.toggle("on",st.panel);
+  renderPanel(); renderJourney();
+  if(st.intro){renderIntro();return}
+  $("#stage-label").textContent=u.stage;
+  $("#nav").innerHTML=u.nav.map((t,i)=>`<div class="${i===1?"cur":""}">${t}</div>`).join("");
+  $("#view").innerHTML=renderScreen();
+  if(st.panel&&st.hl) document.querySelectorAll(`#view [data-h="${st.hl}"]`).forEach(e=>e.classList.add("hl"));  // staff-only highlight
+}
+document.body.addEventListener("click",e=>{
+  const g=s=>e.target.closest(s); let t;
+  if(t=g("#lang button")){st.lang=t.dataset.l;render();return}
+  if(t=g("[data-act],[data-open],[data-offer],[data-win],[data-variant]")){
+    const a=t.dataset.act;
+    if(a==="start") st.intro=false;
+    else if(a==="intro") st.intro=true;
+    else if(a==="panel") st.panel=!st.panel;
+    else if(a==="show"){const q=Q[+t.dataset.q].go; if(q){st.intro=false; const {hl,...s}=q; Object.assign(st,s); st.hl=hl||null;}}
+    else if(!onAct(a,t)) { if(t.dataset.variant!==undefined) st.variant=+t.dataset.variant; else {toast(UI[st.lang].toastExisting);return} }
+    render();
+  }
+});
+render();
+</script>
+</body>
+</html>
