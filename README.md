@@ -52,7 +52,7 @@ Then start a new session to load the updated skills.
 | `/shaping-start` | Bootstrap a new pitch on the FigJam betting board |
 | `/shaping-steal` | Benchmark competitor UX and import screenshots to FigJam |
 | `/shaping-success` | Define success criteria and metrics for a pitch |
-| `/visual-benchmark` | Benchmark a Community competitor and add its section (screens, journey, stickies) to the Visual Benchmark FigJam board |
+| `/visual-benchmark` | Benchmark a competitor and add it (screens, journey, stickies) to the Community or the general (TMS) Visual Benchmark FigJam board |
 
 ### Releasing
 

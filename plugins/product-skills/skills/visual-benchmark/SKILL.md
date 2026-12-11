@@ -1,21 +1,32 @@
 ---
 name: visual-benchmark
-description: Benchmark a competitor (or a group of similar players) for the Community product and add or update its section in the "Visual Benchmark – Community Competitors" FigJam board — research the site, product pages, help center, demo videos and internal Dashdoc material, capture real UI screenshots, reconstruct the key user journey, then build a section in the house layout (title, type, subtitle, description, clickable sources, captioned screenshot strip, colour-coded stickies) on the right page, check the render, and keep a local competitor note. Use whenever the user says "benchmark X", "add X to the visual benchmark", "do a benchmark of <url>", "put X on the FigJam benchmark", "update the X section", "look for screenshots / helpdesk / videos for X", or pastes a competitor URL or a Slack thread about a new player in a Community context.
+description: Benchmark a competitor (or a group of similar players) and add or update it in one of Dashdoc's two visual benchmark FigJam boards — "Visual Benchmark – Community Competitors" (networks, freight exchanges, tenders, compliance) or the general "Visual Benchmark – Competitors" (TMS and ecosystem tools), asking which one when it is not obvious — research the site, product pages, help center, demo videos and internal Dashdoc material, capture real UI screenshots, reconstruct the key user journey, then build a section in the house layout (title, type, subtitle, description, clickable sources, captioned screenshot strip, colour-coded stickies) on the right board and page, check the render, and keep a local competitor note. Use whenever the user says "benchmark X", "add X to the visual benchmark", "do a benchmark of <url>", "put X on the FigJam benchmark", "update the X section", "look for screenshots / helpdesk / videos for X", or pastes a competitor URL or a Slack thread about a new player.
 ---
 
-# visual-benchmark — Community competitors on the FigJam board
+# visual-benchmark — competitors on the visual benchmark FigJam boards
 
-Built from the five sessions that produced the board (AGDS, France Benne & groupements, Transporeon, Highway, Transglobe, Dec 2026). Two standing corrections from the PM who owns the board:
+Built from the sessions that produced the Community board (AGDS, France Benne & groupements, Transporeon, Highway, Transglobe, Dec 2026). Two standing corrections from the PM who owns the board:
 - **"Screenshots are important."** A section with only marketing heroes is not done. Always go after the real UI (help center, demo videos, App Store, interactive demos) and a user journey.
 - **Go beyond the homepage.** Every session that stopped at the homepage got the follow-up "look for screenshots, helpdesk, videos to build some user journey or at least get a glimpse of the UI". Do that in the first pass.
 
-Mechanics of FigJam writes (section-relative coordinates, image import, stickies): read `../shared-references/figjam-mechanics.md` first. This skill only adds what is specific to this board.
+Mechanics of FigJam writes (section-relative coordinates, image import, stickies): read `../shared-references/figjam-mechanics.md` first. This skill only adds what is specific to these boards.
 
 ---
 
-## 1. The board
+## 1. The boards — pick one first
 
-- File key **`okwEknGMFJ2ZzX61HxiqrP`** — <https://www.figma.com/board/okwEknGMFJ2ZzX61HxiqrP/Visual-Benchmark--Community-Competitors>
+| Board | File key | What goes there |
+|---|---|---|
+| **Community** — "Visual Benchmark – Community Competitors" | `okwEknGMFJ2ZzX61HxiqrP` — <https://www.figma.com/board/okwEknGMFJ2ZzX61HxiqrP/Visual-Benchmark--Community-Competitors> | How shippers and carriers find and work with each other: freight exchanges and load boards, tenders and freight marketplaces, carrier vetting/compliance/fraud, private networks and groupements |
+| **General (TMS)** — "Visual Benchmark – Competitors" | `IFY07lmCkRhgRP8vjAteNV` — <https://www.figma.com/board/IFY07lmCkRhgRP8vjAteNV/Visual-Benchmark---Competitors> | TMS products and their modules (orders, planning, pricing, invoicing, driver app), shipper TMS, ecosystem tools (eCMR, telematics, slot booking, carbon), invoicing/accounting tools |
+
+**Choosing the board:**
+- The user named a board, linked one, or the request comes from a Community discovery context → that board.
+- The player is clearly one kind (a load board → Community; a carrier TMS benchmarked for its planning screen → General) → that board, stated in the plan.
+- **Both fit** (a TMS with a network or subcontracting feature, like Qargo or OptiFret; a freight marketplace with a full TMS) or nothing tells you → **ask once** with `AskUserQuestion` before building: "Which benchmark board: Community, General (TMS), or both?", recommendation first. "Both" means a full section on the board that matches the main angle and a short pointer section (title, 3 lines, link to the other board's section) on the other one.
+
+### 1a. Community board
+
 - One **page per competitor model**, one **SECTION per competitor** on its page. Always re-list pages and sections at start (the board gets reorganised); this was the layout on 2026-12-11:
 
 | Page (id) | What goes there | Sections at the time |
@@ -27,7 +38,20 @@ Mechanics of FigJam writes (section-relative coordinates, image import, stickies
 | Compliance (145:504) | Carrier vetting, identity, documents, fraud | Gedtrans, Highway |
 | Private Networks (145:505) | Groupements, co-ops, member networks, partner directories | France Benne, France Plateaux, Astre, Unions (FNTR/OTRE), Partner profile comparison, DAT One |
 
-**Placement rule:** pick the page from what the player *sells*, not what it calls itself (Transglobe is a consultancy → Tenders; Highway is identity/fraud → Compliance). If two pages fit, say which you pick and why in the plan, and ask only if it is genuinely ambiguous. A player big enough for several journeys gets its own page (like Transporeon) — propose it, don't just do it.
+**Placement rule (Community):** pick the page from what the player *sells*, not what it calls itself (Transglobe is a consultancy → Tenders; Highway is identity/fraud → Compliance). If two pages fit, say which you pick and why in the plan, and ask only if it is genuinely ambiguous. A player big enough for several journeys gets its own page (like Transporeon) — propose it, don't just do it.
+
+### 1b. General (TMS) board
+
+- One **page per competitor**, grouped under divider pages whose names start and end with `-`. Re-list pages at start; on 2026-12-11 the order was:
+  - `- Carrier TMS -` — French carrier TMSs (Akanea, Andsoft, Cofisoft (ACS), GPI, ITEM, LIS, OMP, Roadmanager, Systrans, Wintrans…)
+  - `- Homemade TMS -` — customers' in-house tools (DIVA, TOL, Phoenix)
+  - `- Saas TMS - International -` — page name ends with the country flag (Alvys 🇺🇸, Impargo 🇩🇪, NovaTrans 🇪🇸, Qargo 🇬🇧, Roserocket 🇨🇦…)
+  - `- Shipper TMS -` — Shippeo, Shiptify, Transporeon, Transwide…
+  - `- Ecosystem -` — eCMR, slot booking, telematics, carbon, freight forwarders (Transfollow, Ubiwan, Samsara…)
+  - `- Invoicing + Taxation -` — accounting/invoicing tools
+- **New competitor:** create a page named like its neighbours (add the flag for non-French players) and insert it **after the last page of its category**: `const pg = figma.createPage(); pg.name = '…'; figma.root.insertChild(indexAfterLastPageOfCategory, pg)`. Ask if the category is unclear.
+- **Existing page:** add sections to it, never a second page. Older pages are loose screenshots with a big title text above each; newer ones (NovaTrans, Qargo, PortPro, Groupe Robert) use **one white SECTION per module or journey** ("Order", "Planning", "Pricing", "Invoicing", "Driver app") plus a small **"Source"** section (links, Dashdoc company link if they are a customer, interview link). Use the newer style for anything you add.
+- The section anatomy below still applies inside each module section (captions above screenshots, stickies, sources), without the left identity column except on a first "Overview" section.
 
 ## 2. Section anatomy (copy exactly)
 
@@ -55,7 +79,7 @@ Text colour `{r:.118,g:.118,b:.118}`. Keep the left column ≤ 584 px wide so it
 | `Gap:` | pink `{r:1,g:.659,b:.859}` | what they don't do (vs. others on the board) |
 | `?` | salmon `{r:1,g:.62,b:.55}` | open question / unverified claim, with who could answer it |
 | `Weak point:` | red `{r:1,g:.78,b:.76}` | friction seen in the UI or journey |
-| `Takeaway for Community:` | green `{r:.78,g:.93,b:.78}` | implication for Dashdoc Community |
+| `Takeaway for Community:` / `Takeaway for Dashdoc:` | green `{r:.78,g:.93,b:.78}` | implication for Dashdoc Community (Community board) or the Dashdoc TMS (General board) |
 
 4–7 stickies per section. One idea per sticky, ≤ 35 words. Point a sticky at a screenshot with a connector only when it comments a specific detail (Timocom/Trans.eu style).
 
@@ -64,10 +88,11 @@ Text colour `{r:.118,g:.118,b:.118}`. Keep the left column ≤ 584 px wide so it
 ## 3. Workflow
 
 ### Step 0 — Setup (parallel)
-- `ToolSearch` the Figma tools (`create_session`, `use_figma`, `get_screenshot`, `upload_assets`, `get_figma_skill`), then `create_session` with the file key. Read `skill://figma/figma-use/SKILL.md` once per session.
+- **Pick the board (§1)** — ask now if both fit; don't start building on a guess.
+- `ToolSearch` the Figma tools (`create_session`, `use_figma`, `get_screenshot`, `upload_assets`, `get_figma_skill`), then `create_session` with the chosen board's file key. Read `skill://figma/figma-use/SKILL.md` once per session.
 - `use_figma` read-only: list pages + sections (id, name, x, y, w, h). Dump one sibling section on the likely target page for styles.
 - Find the competitor notes folder (`$NOTES` below): `find . -type d -path '*research/competitors' -not -path '*/node_modules/*'` from the workspace root; if there is none, ask once where notes should live.
-- Check what we already know: `grep -ril <name> $NOTES` (and any `intelligence/` folder), existing section on the board (update rather than duplicate).
+- Check what we already know: `grep -ril <name> $NOTES` (and any `intelligence/` folder), and look for the player on **both** boards (page or section names) — update rather than duplicate, and cross-link if it already lives on the other board.
 
 ### Step 1 — Research (go wide in the first pass)
 Public, in this order — stop when you have enough for a description, 5–10 UI screens and one journey:
@@ -131,9 +156,9 @@ Use `-fps_mode`, not `-vsync`. A Drive video too big for the connector: give the
 
 ## 4. Final message
 
-- Link to the section (`https://www.figma.com/board/okwEknGMFJ2ZzX61HxiqrP/Visual-Benchmark--Community-Competitors?node-id=<id>`) and the page it is on.
+- Board and page it is on, with a link to the section: `https://www.figma.com/board/<fileKey>/<board-slug>?node-id=<id with ->` (Community: `okwEknGMFJ2ZzX61HxiqrP/Visual-Benchmark--Community-Competitors`, General: `IFY07lmCkRhgRP8vjAteNV/Visual-Benchmark---Competitors`).
 - What is in it: screens (one line each), journey, stickies by kind.
-- Conclusions for Community in 3–5 bullets (what's closest to our vision, what to steal, what they lack).
+- Conclusions for Community (or the TMS, on the General board) in 3–5 bullets (what's closest to our vision, what to steal, what they lack).
 - Caveats, explicitly: what was not covered (subpages, gated areas), low-res screens, sample data, unverified claims (third-party prices, marketing vs. terms contradictions), counts from your own parsing, personal contact details visible on a screenshot.
 
 ## 5. Gotchas seen on this board
