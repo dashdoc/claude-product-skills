@@ -4,9 +4,9 @@ Run [product.dashdoc.com](https://product.dashdoc.com) (Dashdoc Product, the opp
 
 | Skill | What it does |
 |-------|--------------|
-| `/product-dashdoc` | Reads the tree of Harvestr opportunities and works on solutions: their demos (images, GIFs, videos, or HTML/CSS/JS mockups with mock data, written by Claude), form cards, customer forms, translations, invitation links and answers. It can also change an opportunity's state or place in Harvestr, after you say yes. |
+| `/product-dashdoc` | Reads the tree of Harvestr opportunities and works on solutions: their demos (images, GIFs, videos, or HTML/CSS/JS mockups with mock data, written by Claude), form cards, customer forms, translations, invitations (one or a whole list), answers and results. It can also change an opportunity's state or place in Harvestr, after you say yes. |
 
-The plugin installs the `product-dashdoc` MCP server (`https://product.dashdoc.com/mcp`, 48 tools).
+The plugin installs the `product-dashdoc` MCP server (`https://product.dashdoc.com/mcp`, 55 tools).
 
 ## Needs
 
