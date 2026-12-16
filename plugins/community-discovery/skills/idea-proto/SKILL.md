@@ -118,4 +118,4 @@ Reading results: the form's **Answers** tab shows each contact's answer with the
 - Links and survey in the top banner, visible to the interviewee.
 - A customer-try goal that gives the path ("Share the tracking with Julie by SMS, valid until delivery"): it tests reading, not the idea.
 - `reach()` on one button whatever was filled in: a wrong try then counts as a success.
-- A polished, coloured mockup for a customer try: product.dashdoc.com's generic demo look (violet accent) is for team demos; an idea test stays a wireframe.
+- A polished, coloured mockup for a customer try: product.dashdoc.com's generic demo look (Dashdoc blue accent) is for team demos; an idea test stays a wireframe.
