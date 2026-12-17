@@ -35,7 +35,7 @@
 
   /* Journey strip (above the prototype, moves with the clicks) */
   .journeybar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:3px double var(--paperline);padding:8px 24px;font:12.5px "Courier New",monospace}
-  body{padding-bottom:120px}
+  body{padding-bottom:150px}
   .journeybar .jt{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:11px;margin-bottom:6px}
   .steps{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
   .step{border:1px solid var(--line);background:#fff;padding:3px 8px}
@@ -102,7 +102,7 @@
   .tc button{font:inherit;border:1px solid #222;background:#fff;padding:1px 7px;cursor:pointer}
   .tc button.on{background:#222;color:#fff}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9}
-  .toast{bottom:130px}
+  .toast{bottom:160px}
   .toast.show{opacity:1}
 
   /* Hypothesis highlight: staff only, applied to [data-h] elements of the screen while the staff panel is open */
@@ -147,7 +147,7 @@
 <script>
 /* =====================================================================================================
    PROTOTYPE TEMPLATE (skill idea-proto). Layout and engine are FIXED: do not change them per idea.
-   Fill only the blocks marked  >>> IDEA-SPECIFIC <<<  (META, UI, DATA, Q, journeyAt, screens, click rules).
+   Fill only the blocks marked  >>> IDEA-SPECIFIC <<<  (META, UI, DATA, Q, STATE, journeyAt, screens, click rules).
    ===================================================================================================== */
 
 /* >>> IDEA-SPECIFIC: META <<< */
@@ -166,8 +166,14 @@ const UI = {
     readH:"Read this first", read:"This is a wireframe, not the final screen. Names, figures and messages are made up to look real. Position, colour and wording of the buttons are not what we are testing. Tell us what you would do and what you understand.",
     start:"Start the prototype →", stage:"The screen under test",
     jTitle:"Where we are in the journey",
-    steps:["Step 1","Step 2 (where the idea lives)","Step 3","Step 4","Step 5"],
-    tp:{list:"A · from the list", detail:"B · inside one item"},          // touchpoints of the step where the idea lives
+    /* One entry per persona = one journey. Several personas: the journey bar gets a switch (a single persona hides it).
+       tp = touchpoints, keyed by the step index where the idea lives, then by the key journeyAt() returns. */
+    personaL:"Persona", testL:"test",
+    personas:{
+      p1:{label:"Persona 1", steps:["Step 1","Step 2 (where the idea lives)","Step 3","Step 4","Step 5"], tp:{1:{list:"A · from the list", detail:"B · inside one item"}}},
+      p2:{label:"Persona 2", steps:["Step 1","Step 2","Step 3 (where the idea lives)","Step 4","Step 5"], tp:{2:{other:"A · the other side"}}}
+    },
+    other:"What persona 2 sees at its step 3.", cross:"See what persona 2 receives",
     nav:["Dashboard","Orders","Scheduler","Partners","Invoicing"],         // official navigation labels of the market
     list:"List", open:"Open", back:"← Back to the list", detailH:r=>`Item ${r}`, act:"Do the main action",
     done:p=>`Done for ${p}. The existing flow takes over (outside this test).`, toastExisting:"Opens an existing screen",
@@ -185,14 +191,14 @@ const DATA = {
 /* >>> IDEA-SPECIFIC: SURVEY. h = H-number from the FigJam frame, or "Rule" / "Open" from it, or "Detail" for a question on the
    prototype only. NEVER invent a numbered hypothesis. go = what "Show on screen" sets in the state; go.hl = the data-h tag to highlight. <<< */
 const Q = [
-  {h:"H1", hyp:"Hypothesis wording, English, as in the FigJam frame.", go:{view:"detail",id:"i1",hl:"H1"},
+  {h:"H1", hyp:"Hypothesis wording, English, as in the FigJam frame.", go:{persona:"p1",view:"detail",id:"i1",hl:"H1"},
    q:{en:"The question, short, in the interviewee's language."}},
-  {h:"Detail", hyp:"", go:{view:"list",hl:"Detail"}, q:{en:"A question about the prototype itself."}},
+  {h:"Detail", hyp:"", go:{persona:"p1",view:"list",hl:"Detail"}, q:{en:"A question about the prototype itself."}},
   {h:"H8", hyp:"A hypothesis with no screen (asked as a story).", go:null, q:{en:"Tell me about the last time…"}}
 ];
 
-/* >>> IDEA-SPECIFIC: STATE (view + whatever the screens need) <<< */
-const st = {lang:"en", intro:true, panel:true, hl:null, view:"list", id:"i1", variant:0, done:null};
+/* >>> IDEA-SPECIFIC: STATE (persona + view + whatever the screens need). Every "Show on screen" target (go) names its persona. <<< */
+const st = {lang:"en", intro:true, panel:true, hl:null, persona:"p1", view:"list", id:"i1", variant:0, done:null};
 
 /* >>> IDEA-SPECIFIC: CUSTOMER TRY on product.dashdoc.com (unmoderated, recorded). The goal is set in the app (set_demo_goal):
    a situation and a problem, never the path. MILESTONES are what the team wants to see people do, in order; customers never
@@ -204,14 +210,19 @@ const MILESTONES = [
   "H2 · Did the main action"
 ];
 
-/* >>> IDEA-SPECIFIC: where the journey strip is. Return {step:index, tp:key of UI.tp or ""}. <<< */
-function journeyAt(){ return st.view==="done" ? {step:2,tp:""} : {step:1,tp:st.view}; }
+/* >>> IDEA-SPECIFIC: where the journey strip is, for the active persona. Return {step:index, tp:key of UI.personas[..].tp or ""}. <<< */
+function journeyAt(){
+  if(st.persona==="p1") return st.view==="done" ? {step:2,tp:""} : {step:1,tp:st.view};
+  return {step:2,tp:"other"};
+}
 
 /* >>> IDEA-SPECIFIC: SCREENS. Wireframe rules: grayscale, same box for every control, h3 title + .sub line, .box / .btn / table.
    Every element that carries a hypothesis gets data-h="H1" (staff highlight). Test controls use tc(). <<< */
 function tc(tag,label,opts,cur,attr){            // staff-only test control, tied to a hypothesis, drawn cream + dashed + mono
   return `<span class="tc" data-h="${tag}"><span class="tagh">${tag}</span>${label} ${opts.map(([v,t])=>`<button ${attr}="${v}" class="${String(cur)===String(v)?"on":""}">${t}</button>`).join("")}</span>`;
 }
+const tb=(u,label,attrs)=>`<span class="tc"><span class="tagh">${u.testL}</span><button ${attrs}>${label}</button></span>`;   // staff-only jump (e.g. to the other persona)
+function screenOther(u){ return `<h3>${u.personas[st.persona].label}</h3><div class="box" data-h="H1">${u.other}</div>${tb(u,"←",'data-act="persona" data-p="p1" data-view="detail"')}`; }
 function screenList(u){
   const rows=DATA[st.lang]||DATA.en;
   return `<h3>${u.list}</h3><div class="sub">…</div>
@@ -222,13 +233,14 @@ function screenDetail(u){
   return `<div class="crumb"><a class="lnk" data-act="back">${u.back}</a></div>
   <h3>${u.detailH(r.ref)}</h3><div class="sub">${r.title}</div>
   <div class="box" data-h="H1">The new element under test goes here, as a plain wireframe box.</div>
-  <button class="btn" data-act="main">${u.act}</button>`;
+  <button class="btn" data-act="main">${u.act}</button> ${tb(u,u.cross,'data-act="persona" data-p="p2" data-view="other"')}`;
 }
 function screenDone(u){ return `<div class="crumb"><a class="lnk" data-act="back">${u.back}</a></div><div class="box">${u.done(st.done)}</div>`; }
-function renderScreen(){ const u=UI[st.lang]; return st.view==="list"?screenList(u):st.view==="detail"?screenDetail(u):screenDone(u); }
+function renderScreen(){ const u=UI[st.lang]; return {list:screenList,detail:screenDetail,done:screenDone,other:screenOther}[st.view](u); }
 
 /* >>> IDEA-SPECIFIC: click rules on the screen. Return true when handled. Unbuilt existing screens only toast. <<< */
 function onAct(a,t){
+  if(a==="persona"){st.persona=t.dataset.p;st.view=t.dataset.view||(st.persona==="p1"?"list":"other");return true}   // switching = start of that journey, or the view named by data-view
   if(a==="back"){st.view="list";return true}
   if(a==="main"){st.done="…";st.view="done";mark(3);reach();return true}
   if(t.dataset.open){st.id=t.dataset.open;st.view="detail";mark(1);return true}
@@ -258,9 +270,10 @@ function renderIntro(){
     <button class="nbtn dark go" data-act="start">${u.start}</button></div>`;
 }
 function renderJourney(){
-  const u=UI[st.lang], j=st.intro?{step:1,tp:""}:journeyAt();
-  $("#journey").innerHTML=`<div class="jt">${u.jTitle}</div><div class="steps">`+u.steps.map((s,i)=>
-    `<span class="step ${i===j.step?"here":""}">${i+1} ${s}${i===1?`<div class="tp">${Object.entries(u.tp).map(([k,t])=>`<span class="${j.tp===k?"cur":""}">${t}</span>`).join("")}</div>`:""}</span>${i<u.steps.length-1?'<span class="arrow">→</span>':""}`).join("")+`</div>`;
+  const u=UI[st.lang], P=u.personas, cur=P[st.persona], j=st.intro?{step:-1,tp:""}:journeyAt();
+  const sw=Object.keys(P).length<2?"":`<span class="tc"><span class="tagh">${u.personaL}</span>${Object.entries(P).map(([k,p])=>`<button data-act="persona" data-p="${k}" class="${k===st.persona?"on":""}">${p.label}</button>`).join("")}</span>`;
+  $("#journey").innerHTML=`<div class="jt" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${u.jTitle} ${sw}</div><div class="steps">`+cur.steps.map((t,i)=>
+    `<span class="step ${i===j.step?"here":""}">${i+1} ${t}${cur.tp[i]?`<div class="tp">${Object.entries(cur.tp[i]).map(([k,x])=>`<span class="${j.tp===k?"cur":""}">${x}</span>`).join("")}</div>`:""}</span>${i<cur.steps.length-1?'<span class="arrow">→</span>':""}`).join("")+`</div>`;
 }
 function renderPanel(){
   const u=UI[st.lang];
@@ -278,7 +291,7 @@ function render(){
   $("#wrap").classList.toggle("nopanel",!st.panel); $("#ptoggle").classList.toggle("on",st.panel);
   renderPanel(); renderJourney();
   if(st.intro){renderIntro();return}
-  $("#stage-label").textContent=u.stage;
+  $("#stage-label").textContent=Object.keys(u.personas).length>1?u.stage+" · "+u.personas[st.persona].label:u.stage;
   $("#nav").innerHTML=u.nav.map((t,i)=>`<div class="${i===1?"cur":""}">${t}</div>`).join("");
   $("#view").innerHTML=renderScreen();
   if(st.panel&&st.hl) document.querySelectorAll(`#view [data-h="${st.hl}"]`).forEach(e=>e.classList.add("hl"));  // staff-only highlight
