@@ -65,6 +65,7 @@ Then start a new session to load the updated skills.
 | `/release-translations` | Generate translated release notes |
 | `/changelog-digest` | Weekly product digest from the 🛎️ Changelog DB, posted to `#changelog` |
 | `/changelog-digest-monthly` | Monthly product digest, posted to `#team-product` for review before `#general` |
+| `/changelog-radar` | What shipped in the last 7 days and what still needs communication, for `#changelog-radar` — needs a local `dashdoc` checkout |
 
 ### Birthdays (`birthdays` plugin)
 
