@@ -25,7 +25,7 @@ They complement each other: moderated to hear *why*, unmoderated to see *what pe
 
 1. Read the FigJam idea frame (`get_figjam`, file key + node id from the PM or from the idea-frame output): idea, journey logigram, hypotheses (H-numbers), rules, open questions, backtest, evidence. Find the parent Harvestr discovery link (`list_harvestr_discoveries`) for the staff panel.
 2. **Hypothesis numbers belong to the discovery, never invent one.** Questions about details of the prototype are tagged `Detail`; rules and open questions from the frame keep their `Rule` / `Open` tag.
-3. Pick the user journey step where the idea lives and its **touchpoints** (for example: A = from a list, B = inside one item). The prototype must say where in the journey it sits.
+3. Pick the user journey step where the idea lives and its **touchpoints** (for example: A = from a list, B = inside one item). The prototype must say where in the journey it sits. **If the idea involves two personas** (e.g. the person who posts a load and the carrier who receives it), write one journey per persona; each has its own steps and touchpoints, and its own screens.
 
 ## Step 2 — Plan, then confirm (always)
 
@@ -48,7 +48,7 @@ Copy `template.html` to a local `prototypes/<area>-<slug>.html` (any folder the 
 | Intro (before the prototype) | Cream card: Context, The idea we test, "Read this first" box (wireframe disclaimer), Start button. The "read first" is above the prototype, never at the bottom. |
 | Staff panel (left) | Hideable, own scroll (the canvas does not scroll with it). Badge "STAFF ONLY · NOT THE PRODUCT", FigJam + Harvestr links, **all** questions listed (tag, question in the interviewee's language, hypothesis in English, "Show on screen" button), "New terms under test" fold-out. Hide it before the interviewee looks. Present on the intro too. |
 | Screen (right) | The product, drawn as a wireframe (below). |
-| Journey bar (bottom) | Fixed at the bottom, always visible, also on the intro. Steps of the journey, current step dark, touchpoints under the step where the idea lives with the current one outlined. It **moves with the clicks** (`journeyAt()`). |
+| Journey bar (bottom) | Fixed at the bottom, always visible, also on the intro. Steps of the journey, current step dark, touchpoints under the step where the idea lives with the current one outlined. It **moves with the clicks** (`journeyAt()`). With several personas (`UI[lang].personas`), a **Persona switch** sits in the bar: switching jumps to the start of that journey, the stage label names the persona, and a cream `tb()` test button jumps across personas at the moment the flow crosses (one load followed from one side to the other). A single persona hides the switch. Every question's `go` names its persona. |
 
 ### Visual convention (the one rule that matters)
 - **Cream background + monospace + dashed border = prototype mechanics** (intro, staff panel, journey bar, test controls). **White + grayscale = the product screen.**
@@ -107,6 +107,7 @@ Reading results: the form's **Answers** tab shows each contact's answer with the
 
 ## Mistakes already made (do not repeat)
 - No journey context: the prototype must say where in the journey it sits, and show it moving.
+- One journey for an idea with two personas: the other side's screen was a touchpoint of a single journey instead of its own journey.
 - Mixing facilitator notes and the screen in one visual language.
 - Mock-up colours and polished buttons (the test then drifts to the visuals).
 - Placeholder data ("Transports X").
